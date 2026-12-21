@@ -1,0 +1,280 @@
+"use client";
+import { useState } from "react";
+import { Title, Modal } from "@/components/Common";
+import { tracks } from "@/content/copy";
+import { event } from "@/config/event";
+import { milestones, activeId, activeIndex } from "@/config/timeline";
+export function Hall() {
+  return (
+    <section id="hall" className="scene">
+      <span id="about" tabIndex={-1} />
+      <div className="pin hall">
+        <div className="bookSpace" aria-hidden="true">
+          <div className="book">
+            <div className="board" />
+            <div className="block" />
+            <div className="sheet fixed" />
+            {[3, 2, 1, 0].map((i) => (
+              <div key={i} className={"leaf leaf" + i}>
+                <div className={i ? "sheet" : "binding"} />
+                <div className="sheet reverse" />
+              </div>
+            ))}
+            <div className="spine" />
+          </div>
+        </div>
+        <article>
+          <Title name="hall" label="01 / Beyond the ordinary" />
+          <p>
+            InnoFusion is a <em>30-hour hackathon</em> hosted by the University
+            of Engineering and Management (UEM), Kolkata, bringing students from
+            across the country together to devise innovative solutions for{" "}
+            <em>real-world problems</em>. This event provides a collaborative
+            space for students to showcase their skills, gain{" "}
+            <em>hands-on experience</em> with new technologies, and create
+            projects with societal impact.
+          </p>
+          <a className="button" href="#tracks">
+            Continue the journey <b>→</b>
+          </a>
+        </article>
+      </div>
+    </section>
+  );
+}
+export function Tracks() {
+  return (
+    <section id="tracks" className="chapter">
+      <Title
+        name="tracks"
+        label="02 / Explore the disciplines"
+        intro="Every great innovation begins with a different kind of magic."
+      />
+      <div className="grid">
+        {tracks.map(([name, text], i) => (
+          <article className="track reveal" key={name}>
+            <img
+              width="770"
+              height="516"
+              src={"/assets/art/track" + i + ".webp"}
+              loading="lazy"
+              alt=""
+            />
+            <small>Track 0{i + 1}</small>
+            <h3>{name}</h3>
+            <p>{text}</p>
+            <button
+              className="explore"
+              aria-label={"Explore " + name}
+              onClick={() =>
+                document
+                  .querySelector<HTMLDialogElement>("#track" + i)
+                  ?.showModal()
+              }
+            >
+              Explore discipline <span>↗</span>
+            </button>
+            <Modal title={name} id={"track" + i}>
+              <img
+                loading="lazy"
+                src={"/assets/art/track" + i + ".webp"}
+                alt=""
+              />
+              <p>{text}</p>
+              <p>Problem statements to be announced.</p>
+            </Modal>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+export function Timeline() {
+  const path =
+    "M50 0 " +
+    milestones
+      .map((_, i) => (i % 2 ? "c50 38 50 62 0 100" : "c-50 38 -50 62 0 100"))
+      .join(" ");
+  const current = activeIndex(milestones, activeId);
+  return (
+    <section className="chapter" id="timeline">
+      <Title
+        name="timeline"
+        label="03 / The journey begins"
+        intro="Every great journey has a beginning. Follow the path to innovation."
+      />
+      {milestones.some((m) => !m.date) && (
+        <p className="notice">Official schedule pending</p>
+      )}
+      <div className="journey">
+        <div className="guide" aria-hidden="true">
+          <i />
+          <svg
+            viewBox={"0 0 100 " + milestones.length * 100}
+            preserveAspectRatio="none"
+            fill="none"
+          >
+            <path d={path} stroke="#493e5f" vectorEffect="non-scaling-stroke" />
+            <path
+              d={path}
+              stroke="#ffd365"
+              vectorEffect="non-scaling-stroke"
+              strokeWidth="1.6"
+            />
+          </svg>
+        </div>
+        <ol>
+          {milestones.map(({ id, name, date, description, icon }, i) => (
+            <li
+              key={id}
+              data-status={
+                i === current
+                  ? "active"
+                  : i < current
+                    ? "completed"
+                    : "upcoming"
+              }
+            >
+              <div>
+                <span className="number">{String(i + 1).padStart(2, "0")}</span>
+                <small>
+                  {i === current
+                    ? "Active"
+                    : i < current
+                      ? "Completed"
+                      : "Upcoming"}
+                </small>
+                <h3>{name}</h3>
+                <strong>{date ?? "To Be Announced"}</strong>
+                <p>{description}</p>
+              </div>
+              {icon && (
+                <img
+                  loading="lazy"
+                  alt=""
+                  width="230"
+                  height="230"
+                  src={icon}
+                />
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+function Treasure({ rank, i }: { rank: string; i: number }) {
+  const [open, set] = useState(false);
+  return (
+    <article className="treasure reveal">
+      <button
+        aria-expanded={open}
+        aria-controls={"reward" + i}
+        onClick={() => set(!open)}
+      >
+        <span className="chest">
+          {["Closed", ""].map((state) => (
+            <img
+              key={state}
+              loading="lazy"
+              src={"/assets/art/chest" + i + state + ".webp"}
+              alt=""
+            />
+          ))}
+        </span>
+        <small>{rank} place</small>
+        <span>{open ? "Close chest" : "Tap to reveal"}</span>
+      </button>
+      <h3 id={"reward" + i} hidden={!open}>
+        {event.prizes[i] || "To Be Announced"}
+      </h3>
+    </article>
+  );
+}
+export function Rewards() {
+  return (
+    <section className="chapter" id="prizes">
+      <Title
+        name="rewards"
+        label="04 / The grand rewards"
+        intro="Three treasures. Three extraordinary achievements. One unforgettable journey."
+      />
+      <div className="grid">
+        {["First", "Second", "Third"].map((rank, i) => (
+          <Treasure key={rank} i={i} rank={rank} />
+        ))}
+      </div>
+    </section>
+  );
+}
+export function Grounds() {
+  return (
+    <section className="scene" id="grounds">
+      <div className="pin grounds">
+        <Title
+          name="map"
+          label="05 / Find your way"
+          intro="Every great adventure has a destination. Discover where your magical journey begins."
+        />
+        <div className="scroll">
+          <div className="paper">
+            <img
+              loading="lazy"
+              src="/assets/art/map.webp"
+              alt="Illustrative campus map, not to scale"
+            />
+            <svg viewBox="0 0 100 48" aria-hidden="true">
+              <path
+                d="M18 38 Q27 39 32 33 T46 35 T52 25"
+                fill="none"
+                stroke="#c78925"
+                strokeDasharray="1.2 .6"
+                strokeWidth=".56"
+              />
+              <path
+                fill="#392310"
+                stroke="#ffbf46"
+                strokeWidth=".7"
+                d="M52 26 Q46 18 52 18 Q58 18 52 26Z"
+              />
+              <circle cx="52" cy="20.5" r="1.2" fill="#ffce5c" />
+            </svg>
+          </div>
+          {[0, 1].map((n) => (
+            <img
+              key={n}
+              loading="lazy"
+              className={"rod rod" + n}
+              src="/assets/art/roller.webp"
+              alt=""
+            />
+          ))}
+          {event.mapsUrl && (
+            <a
+              className="hit"
+              tabIndex={-1}
+              href={event.mapsUrl}
+              aria-label="University location"
+            />
+          )}
+        </div>
+        <div className="destination">
+          <div>
+            <small>The destination</small>
+            <h3>University of Engineering and Management (UEM)</h3>
+            <p>New Town, Kolkata, West Bengal, India</p>
+          </div>
+          {event.mapsUrl ? (
+            <a className="button" href={event.mapsUrl}>
+              Open in Google Maps ↗
+            </a>
+          ) : (
+            <p>Map link pending</p>
+          )}
+        </div>
+        <small>Illustrative map · Not to scale</small>
+      </div>
+    </section>
+  );
+}
