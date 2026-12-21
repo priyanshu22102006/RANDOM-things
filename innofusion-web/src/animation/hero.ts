@@ -89,8 +89,9 @@ export function mountHero(root: HTMLElement) {
     const details = range(p, 0.75, 1);
     const cue = 1 - range(p, 0, 0.09);
     player?.seek(p);
+    // Finish blending the aligned composite before moving its opaque foreground.
     const depth = reduced.matches ? 1 : range(p, 0.92, 1);
-    const blend = layered ? (reduced.matches ? 1 : range(p, 0.92, 0.99)) : 0;
+    const blend = layered ? (reduced.matches ? 1 : range(p, 0.9, 0.92)) : 0;
     page.setProperty("--nav", String(intro));
     page.setProperty("--nav-visible", intro > 0 ? "visible" : "hidden");
     root.style.setProperty("--intro", String(intro));
@@ -115,9 +116,12 @@ export function mountHero(root: HTMLElement) {
       invalidateOnRefresh: true,
       onRefresh: () => player?.resize(),
     },
-    onUpdate: render,
   });
-  timeline.to(clock, { progress: 1, duration: 1, ease: "none" });
+  // The reveal keeps its internal timing. The last quarter adds no writes
+  // to the scene, so the finished CTAs stay usable in either direction.
+  timeline
+    .to(clock, { progress: 1, duration: 0.75, ease: "none", onUpdate: render })
+    .to({}, { duration: 0.25 });
   let generation = 0;
   function setup() {
     const current = ++generation;

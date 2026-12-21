@@ -85,19 +85,21 @@ export default function Hero() {
             alt=""
           />
           <canvas aria-hidden="true" />
-          {["plate", "moon", "castle"].map((name) => (
-            <picture data-layer={name} key={name}>
-              <source
-                media="(max-width: 650px) and (orientation:portrait)"
-                srcSet={"/assets/hero/small/" + name + ".webp"}
-              />
-              <img
-                alt=""
-                src={"/assets/hero/" + name + ".webp"}
-                fetchPriority="low"
-              />
-            </picture>
-          ))}
+          <div className={s.composite} data-composite>
+            {["plate", "moon", "castle"].map((name) => (
+              <picture data-layer={name} key={name}>
+                <source
+                  media="(max-width: 650px) and (orientation:portrait)"
+                  srcSet={"/assets/hero/small/" + name + ".webp"}
+                />
+                <img
+                  alt=""
+                  src={"/assets/hero/" + name + ".webp"}
+                  fetchPriority="low"
+                />
+              </picture>
+            ))}
+          </div>
         </div>
         <div className={s.shade} />
         <h1>

@@ -1,7 +1,11 @@
 .hero {
-  height: calc(100svh + max(2500px, 360svh));
-  /* Keep the 35% and 75% boundaries at whole scroll pixels. */
-  height: calc(100svh + max(2500px, round(up, 360svh, 20px)));
+  /* Add about 600px of travel. Quantize for whole-pixel stage boundaries
+     after reserving the last quarter for the completed hero. */
+  --travel: calc(max(2500px, 360svh) + 600px);
+  height: calc(100svh + var(--travel));
+  @supports (height: round(up, 1px, 1px)) {
+    --travel: round(nearest, calc(max(2500px, 360svh) + 600px), 80px);
+  }
   position: relative;
   background: #000;
   --blend: 0;
@@ -27,16 +31,19 @@
 .shade,
 .dust,
 .darken,
-.frame > * {
+.frame > *,
+.composite picture {
   position: absolute;
   inset: 0;
 }
 .sky {
+  z-index: 1;
   background: url(/assets/art/sky.webp) center top/cover;
   mask-image: linear-gradient(black 25%, transparent 80%);
 }
 .frame {
   position: absolute;
+  z-index: 2;
   left: 0;
   top: 23%;
   width: 100%;
@@ -50,8 +57,16 @@
   mask-image: linear-gradient(transparent, black 11%);
   pointer-events: none;
 }
-.frame picture {
+/* The canvas and the fully composited scene crossfade. The individual
+   pictures never fade independently, which would expose the moon. */
+.composite {
+  isolation: isolate;
   opacity: var(--blend);
+  mask-image: none;
+}
+.composite [data-layer="plate"] {
+  z-index: 1;
+  mask-image: linear-gradient(transparent, black 11%);
 }
 .frame picture img {
   width: 100%;
@@ -59,11 +74,12 @@
   object-fit: cover;
   object-position: 54% top;
 }
-.frame picture:nth-of-type(2) {
+.composite [data-layer="moon"] {
+  z-index: 2;
   transform: translateY(var(--moon));
 }
-.frame picture:last-child {
-  z-index: 3;
+.composite [data-layer="castle"] {
+  z-index: 5;
   transform: translateY(var(--castle)) scale(var(--scale));
   mask-image: none;
 }
@@ -73,11 +89,11 @@
   left: 52%;
   width: min(51vw, 84svh);
   margin: 0;
-  transform: translate3d(-50%, calc((1 - var(--intro)) * 86svh), 0);
-  z-index: 2;
+  transform: translateX(-50%);
+  z-index: 10;
   opacity: var(--intro);
   visibility: var(--nav-visible, hidden);
-  filter: drop-shadow(0 8px 15px #09072080);
+  filter: blur(calc((1 - var(--intro)) * 12px));
 }
 .stage h1 img {
   display: block;
@@ -111,7 +127,7 @@
 .invite,
 .meta {
   position: absolute;
-  z-index: 5;
+  z-index: 10;
   left: 5.4%;
   opacity: var(--details);
   visibility: var(--details-visible, hidden);
@@ -169,7 +185,7 @@
 }
 .anchor {
   position: absolute;
-  top: calc(100% - 100svh);
+  top: calc(var(--travel) * 0.75);
 }
 @media (max-width: 1024px) {
   .stage h1 {
@@ -219,7 +235,7 @@
     bottom: 2.5%;
     font-size: 10px;
   }
-  .frame picture:last-child {
+  .composite [data-layer="castle"] {
     mask-image: linear-gradient(black 74%, transparent);
   }
 }
@@ -258,7 +274,7 @@
     height: 150svh;
   }
   .anchor {
-    top: 50svh;
+    top: 37.5svh;
   }
 }
 @media (max-height: 570px) and (orientation: portrait) {
@@ -312,9 +328,6 @@
 }
 .sky {
   mask-image: linear-gradient(black 8%, transparent 23%);
-}
-.stage h1 {
-  filter: none;
 }
 .dust {
   animation: none;
@@ -421,7 +434,7 @@
   bottom: max(6%, env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
-  z-index: 6;
+  z-index: 10;
   display: grid;
   justify-items: center;
   gap: 10px;
@@ -452,7 +465,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .stage h1 {
-    transform: translateX(-50%);
+    filter: none;
   }
   .invite,
   .meta {

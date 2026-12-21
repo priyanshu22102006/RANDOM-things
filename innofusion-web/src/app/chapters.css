@@ -716,7 +716,7 @@ footer .heading img {
 }
 #hall {
   margin-top: -100svh;
-  background: linear-gradient(transparent 37%, black 38%, var(--ink) 92%);
+  background: linear-gradient(transparent 100svh, black 103svh, var(--ink) 92%);
   pointer-events: none;
 }
 #hall article {

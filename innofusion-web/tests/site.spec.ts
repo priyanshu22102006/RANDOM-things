@@ -49,26 +49,66 @@ for (const [width, height] of [
       page
         .locator(selector)
         .evaluate((el) => Number(getComputedStyle(el).opacity));
-    await scene(page, "#home", 0.35);
+    const reveal = (p: number) => scene(page, "#home", p * 0.75);
+    const title = page.locator("#home h1");
+    const top = () => title.evaluate((el) => el.getBoundingClientRect().top);
+    const initialTop = await top();
+    await expect(title).toHaveCSS("filter", "blur(12px)");
+    await reveal(0.35);
     await expect(page.locator("header")).toBeHidden();
     await expect(page.locator("h1")).toBeHidden();
-    await scene(page, "#home", 0.55);
+    await reveal(0.55);
     expect(await alpha("header")).toBeCloseTo(0.5, 2);
     expect(await alpha("h1")).toBeCloseTo(0.5, 2);
+    expect(await top()).toBe(initialTop);
+    await expect(title).toHaveCSS("filter", "blur(6px)");
     await expect(page.locator("#home p")).toBeHidden();
     if (width === 1440)
       await page.screenshot({ path: info.outputPath("middle.jpg") });
-    await scene(page, "#home", 0.75);
+    await reveal(0.75);
     expect(await alpha("h1")).toBeCloseTo(1, 2);
     await expect(page.locator("#home p")).toBeHidden();
-    await scene(page, "#home", 0.875);
+    await reveal(0.875);
     expect(await alpha("#home p >> ..")).toBeCloseTo(0.5, 2);
-    await scene(page, "#home", 1);
+    await reveal(0.91);
+    const castle = page.locator("[data-layer=castle]");
+    const moon = page.locator("[data-layer=moon]");
+    expect(await alpha("[data-composite]")).toBeCloseTo(0.5, 1);
+    await expect(castle).toHaveCSS("opacity", "1");
+    await expect(moon).toHaveCSS("opacity", "1");
+    await expect(castle).toHaveCSS("z-index", "5");
+    await expect(moon).toHaveCSS("z-index", "2");
+    if (width === 1440)
+      await page.screenshot({ path: info.outputPath("handoff.jpg") });
+    await reveal(1);
+    expect(await top()).toBe(initialTop);
+    await expect(title).toHaveCSS("filter", "blur(0px)");
     expect(await alpha("#home p >> ..")).toBeCloseTo(1, 2);
     await expect(canvas).toHaveAttribute("data-frame", "183");
-    await expect(page.locator("[data-layer=castle]")).toHaveCSS("opacity", "1");
+    await expect(page.locator("[data-composite]")).toHaveCSS("opacity", "1");
     await page.screenshot({ path: info.outputPath("hero.jpg") });
-    await scene(page, "#home", 0.5);
+    const held = await page.screenshot({
+      path: info.outputPath("hold-start.png"),
+    });
+    await scene(page, "#home", 0.875);
+    expect(
+      (
+        await page.screenshot({ path: info.outputPath("hold-middle.png") })
+      ).equals(held),
+    ).toBe(true);
+    await scene(page, "#home", 1);
+    expect(
+      (await page.screenshot({ path: info.outputPath("hold-end.png") })).equals(
+        held,
+      ),
+    ).toBe(true);
+    await scene(page, "#home", 0.8);
+    const register = page.locator("#home button.gold");
+    await register.click();
+    await expect(page.locator("#registration")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await page.locator("#home a[href='#about']").click({ trial: true });
+    await reveal(0.5);
     await expect(canvas).toHaveAttribute("data-frame", "092");
     await scene(page, "#home", 0);
     await expect(canvas).toHaveAttribute("data-frame", "001");
@@ -144,14 +184,14 @@ test("static reduced motion", async ({ page }) => {
   await enter(page);
   await expect(page.locator(".pin").first()).toHaveCSS("position", "relative");
   await expect(page.locator(".paper")).toHaveCSS("clip-path", "none");
-  await expect(page.locator("[data-layer=castle]")).toHaveCSS("opacity", "1");
+  await expect(page.locator("[data-composite]")).toHaveCSS("opacity", "1");
 });
 test("failed sequence and recovery", async ({ page }) => {
   await page.route("**/hero/*.jpg", (route) => route.abort());
   await enter(page);
   await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");
   await scene(page, "#home", 1);
-  await expect(page.locator("[data-layer=castle]")).toHaveCSS("opacity", "1");
+  await expect(page.locator("[data-composite]")).toHaveCSS("opacity", "1");
 });
 test("mobile touch", async ({ browser }) => {
   const page = await browser.newPage({
