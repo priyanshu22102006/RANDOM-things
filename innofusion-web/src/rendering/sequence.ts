@@ -1,4 +1,5 @@
 import frames from "./frames.json";
+import { heroFrame } from "./heroAssets";
 import { slot } from "@/utilities/math";
 type Picture = ImageBitmap | HTMLImageElement;
 function release(im: Picture) {
@@ -40,8 +41,6 @@ export function sequence(
     raf = 0,
     disposed = false,
     painted = false;
-  const url = (id: string) =>
-    "/assets/hero/" + (small ? "small/" + id + ".webp" : id + ".jpg");
   function paint() {
     raf = 0;
     if (!ctx || disposed) return;
@@ -60,10 +59,11 @@ export function sequence(
       id !== frames[target]
     )
       return;
+    // Match object-fit: cover when height drives the crop, keeping the DPR and source caps.
     const scale = Math.min(
       1,
-      (canvas.clientWidth * Math.min(devicePixelRatio, small ? 1.5 : 2)) /
-        im.width,
+      Math.max(canvas.clientWidth / im.width, canvas.clientHeight / im.height) *
+        Math.min(devicePixelRatio, small ? 1.5 : 2),
     );
     if (!scale) return;
     const width = Math.round(im.width * scale);
@@ -87,7 +87,7 @@ export function sequence(
       if (controller.signal.aborted) return;
       const timeout = setTimeout(() => controller.abort(), 4500);
       try {
-        const im = await decode(url(id), controller.signal);
+        const im = await decode(heroFrame(id, small), controller.signal);
         if (controller.signal.aborted || disposed) {
           release(im);
           return;

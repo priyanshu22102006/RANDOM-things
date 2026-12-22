@@ -7,7 +7,8 @@ export const branding = {
 export const event = {
   date: "Dates to be announced",
   registrationUrl: "",
-  mapsUrl: "",
+  mapsUrl:
+    "https://www.google.com/maps/place/University+of+Engineering+%26+Management,+Kolkata+(UEM)/@22.5599815,88.487368,591m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3a020b267a3cdc13:0xb3b21d652126f40!8m2!3d22.5599815!4d88.4899483!16s%2Fg%2F11c4pg5gwf!5m1!1e1?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
   timezone: null as string | null,
   prizes: ["", "", ""],
   contacts: [] as { name: string; href: string }[],

@@ -11,6 +11,9 @@
   background: linear-gradient(black 82%, var(--ink));
 }
 .hall {
+  /* Let tall copy scroll out with the stage inside the existing scene travel. */
+  height: auto;
+  min-height: 100svh;
   display: grid;
   grid-template-columns: 42% 58%;
   align-items: center;
@@ -25,6 +28,13 @@
   max-width: 780px;
   opacity: var(--read, 1);
   transform: translateY(calc((1 - var(--read, 1)) * 40px));
+}
+@media (min-width: 741px) and (aspect-ratio > 4/5) and (min-height: 501px) {
+  .hall article {
+    /* Clear the fixed header when the longer article fills the available height. */
+    margin-top: max(0px, 76px - 4svh);
+    margin-bottom: 2svh;
+  }
 }
 .hall article > p {
   font-size: clamp(15px, 1.18vw, 19px);
@@ -175,6 +185,7 @@
   margin-bottom: 18px;
 }
 .explore {
+  border-radius: 8px;
   color: var(--text);
   padding: 10px 0 15px;
   border-bottom: 1px solid var(--line);
@@ -201,6 +212,7 @@
 }
 .guide {
   position: absolute;
+  clip-path: inset(0 -12px calc(100% - var(--draw, 100%)));
   left: 50%;
   height: 100%;
   width: 1px;
@@ -214,7 +226,8 @@
 .journey li {
   display: flex;
   justify-content: space-between;
-  height: clamp(290px, 29vw, 410px);
+  min-height: clamp(290px, 29vw, 410px);
+  opacity: var(--shown, 1);
   align-items: center;
   position: relative;
 }
@@ -246,6 +259,7 @@
 }
 .journey li > div {
   width: 40%;
+  transform: translateY(calc((1 - var(--shown, 1)) * 12px));
 }
 .number {
   font: 400 clamp(55px, 6vw, 90px)/1 var(--serif);
@@ -318,7 +332,7 @@
   padding: 10svh 7% 2svh;
 }
 .grounds .heading {
-  margin: 0 0 1svh;
+  margin: 0 0 1.8svh;
 }
 .grounds .heading img {
   width: min(61svh, 90%);
@@ -329,11 +343,10 @@
 .grounds .heading p:last-child {
   font-size: 14px;
 }
-.scroll,
-.destination {
-  width: min(91svh, 94%, 1200px);
-}
 .scroll {
+  width: min(112svh, 136svh - 216px, 97%, 1480px);
+  flex: none;
+  margin-bottom: 1.8svh;
   position: relative;
   aspect-ratio: 1.86;
   filter: drop-shadow(0 14px 14px #0009);
@@ -359,6 +372,7 @@
 }
 .rod {
   position: absolute;
+  pointer-events: none;
   top: -2%;
   height: 104%;
   width: 16%;
@@ -371,30 +385,16 @@
   right: calc(var(--edge, 0%) * 0.83 + 0.5%);
   transform: scaleX(-1);
 }
-[data-open="false"] .hit {
+.paper .hit {
   display: none;
+  cursor: pointer;
+  outline-offset: -6px;
 }
-.destination {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  border: 1px solid var(--line);
-  background: #120e1d;
-  padding: 1.5svh 2vw;
-  margin: 0 0 1.5svh;
+[data-open="true"] .hit {
+  display: block;
 }
-.destination h3 {
-  font-size: clamp(18px, 1.7vw, 25px);
-  text-transform: none;
-  margin: 5px 0;
-}
-.destination p,
 .grounds > small {
   font-size: 12px;
-}
-.destination .button {
-  flex-shrink: 0;
 }
 .knowledge {
   display: grid;
@@ -538,12 +538,16 @@ footer .heading img {
     flex-direction: column;
     justify-content: center;
     padding: 7svh 7% 3svh;
-    background-position: 25% 50%;
+    background-position: 25% min(0px, 50%);
+    background-repeat: no-repeat;
     background-image:
       linear-gradient(transparent, var(--ink) 54%), url(/assets/art/hall.webp);
   }
   .bookSpace {
     height: 33svh;
+    flex-shrink: 0;
+    /* Leave room for the rotated corner when the book reaches its width cap. */
+    margin-bottom: clamp(0px, 32vw - 18svh, 5svh);
     width: 100%;
   }
   .book {
@@ -570,21 +574,21 @@ footer .heading img {
     padding-inline: 4%;
   }
   .scroll {
+    width: min(100%, 72svh, 96svh - 240px);
     aspect-ratio: 1.22;
     margin: 3svh 0;
   }
+  .paper {
+    inset-inline: 4%;
+  }
   .rod {
-    width: 22%;
+    width: 14%;
   }
   .rod0 {
-    left: calc(var(--edge, 0%) - 10%);
+    left: calc(var(--edge, 0%) * 0.92 - 3%);
   }
   .rod1 {
-    right: calc(var(--edge, 0%) - 10%);
-  }
-  .destination {
-    padding: 18px;
-    display: grid;
+    right: calc(var(--edge, 0%) * 0.92 - 3%);
   }
   .journey .guide,
   .journey li:before {
@@ -645,9 +649,7 @@ footer .heading img {
   }
 }
 @media (max-height: 700px) {
-  .hall .button,
-  .grounds .heading p:last-child,
-  .grounds > small {
+  .hall .button {
     display: none;
   }
   .bookSpace {
@@ -664,10 +666,7 @@ footer .heading img {
     width: min(52svh, 90%);
   }
   .scroll {
-    width: min(78svh, 87%);
-  }
-  .destination {
-    padding: 10px;
+    width: min(64svh, 100%, 96svh - 240px);
   }
 }
 @media (max-height: 500px), (prefers-reduced-motion: reduce) {
@@ -699,14 +698,11 @@ footer .heading img {
   .paper svg {
     opacity: 1;
   }
-  .rod0 {
-    left: -6%;
-  }
-  .rod1 {
-    right: -6%;
-  }
   .grounds .hit {
     display: block;
+  }
+  .scroll {
+    width: min(100%, 112svh, 1480px);
   }
 }
 #about {
@@ -742,6 +738,9 @@ footer .heading img {
 }
 .journey ol {
   list-style: none;
+  /* Keep every marker on its guide segment if longer copy wraps. */
+  display: grid;
+  grid-auto-rows: 1fr;
 }
 .sheet:after {
   inset: 22% 20%;
@@ -773,7 +772,7 @@ footer .heading img {
     top: 0;
   }
 }
-@media (max-height: 760px) and (min-aspect-ratio: 4/5) {
+@media (max-height: 760px) and (min-aspect-ratio: 4/5) and (min-width: 741px) {
   .grounds {
     padding-top: 13svh;
   }
@@ -781,7 +780,7 @@ footer .heading img {
     width: 46svh;
   }
   .scroll {
-    width: min(78svh, 94%);
+    width: min(99svh, 97%);
   }
 }
 @media (max-height: 500px) and (orientation: landscape) {
@@ -796,12 +795,18 @@ footer .heading img {
   }
   .bookSpace {
     width: 100%;
+    margin-bottom: 0;
   }
   .grounds {
     padding-top: 84px;
   }
 }
-@media (min-width: 741px) and (min-aspect-ratio: 4/5) {
+@media (min-width: 741px) and (min-height: 761px) and (aspect-ratio > 4/5) and (prefers-reduced-motion: no-preference) {
+  .grounds {
+    padding-block: max(10svh, 3svh + 75px) 1svh;
+  }
+}
+@media (min-width: 741px) and (aspect-ratio > 4/5) {
   .paper {
     inset: 0 8.5%;
   }
@@ -818,20 +823,6 @@ footer .heading img {
 @media (prefers-reduced-motion: reduce), (max-height: 500px) {
   .grounds {
     --edge: 0% !important;
-  }
-  .grounds .rod0 {
-    left: 0.5%;
-  }
-  .grounds .rod1 {
-    right: 0.5%;
-  }
-}
-@media (max-width: 740px) and (prefers-reduced-motion: reduce) {
-  .grounds .rod0 {
-    left: -10%;
-  }
-  .grounds .rod1 {
-    right: -10%;
   }
 }
 .guide svg {

@@ -1,0 +1,419 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1376" height="768" viewBox="0 0 1376 768">
+  <title>UEM Kolkata and the surrounding New Town campuses</title>
+  <desc>Illustrative map. UEM is on the southern side of the main road, southeast of St. Xavier’s University and northwest of IIT Kharagpur Research Park.</desc>
+  <defs>
+    <linearGradient id="fadeX">
+      <stop stop-color="#fff" stop-opacity="0"/><stop offset=".09" stop-color="#fff"/>
+      <stop offset=".91" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fadeY" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity="0"/><stop offset=".12" stop-color="#fff"/>
+      <stop offset=".865" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="sides"><rect x="153" y="88" width="1070" height="592" fill="url(#fadeX)"/></mask>
+    <mask id="ends"><rect x="153" y="88" width="1070" height="592" fill="url(#fadeY)"/></mask>
+    <radialGradient id="wash">
+      <stop stop-color="#f9eac0"/><stop offset=".62" stop-color="#f9eac0" stop-opacity=".97"/>
+      <stop offset="1" stop-color="#f9eac0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#fff3a9"/><stop offset=".6" stop-color="#ffce43" stop-opacity=".52"/><stop offset="1" stop-color="#ffbc39" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="shade" width="5" height="6" patternUnits="userSpaceOnUse">
+      <path d="M-1 5l5 -6M1 7l5 -6" stroke="#68401c" stroke-width="1.1" opacity=".65"/>
+    </pattern>
+    <pattern id="fields" width="36" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+      <path d="M7 10l-2 -3m4 3l1 -5m1 5l3 -2m3 14h4m4 -2h.6M0 16h1" stroke="#8b6139" stroke-width="1.2" fill="none"/>
+    </pattern>
+    <pattern id="water" width="45" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 5Q5 2 11 5T22 5T34 5T45 5M6 13h11m4 -3h14" fill="none" stroke="#745330" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="windows" width="9" height="10" patternUnits="userSpaceOnUse">
+      <path d="M2 9V4q2.5 -4 5 0v5z" fill="#593414"/><path d="M4.5 9V4" stroke="#dcaf71" stroke-width=".9"/>
+    </pattern>
+    <g id="tree" stroke="#694420" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-10 2L8 -2 14 1 0 4Z" fill="url(#shade)" stroke="none"/>
+      <path d="M-1 -5C-8 -3 -11 -8 -9 -11Q-15 -15 -9 -21Q-11 -27 -5 -27C-3 -34 5 -32 5 -27Q12 -26 9 -20C14 -17 12 -11 9 -10Q9 -4 1 -5" fill="#f0d69c"/>
+      <path d="M0 1l-1 -15m1 7l5 -7m-6 4l-5 -6M-7 -20l2 -2m7 3l4 -4m-4 1l1 -2M-7 -10l2 2m11 -3l2 -4" fill="none"/>
+    </g>
+    <g id="pine" stroke="#694420" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M0 1v-8M-10 -4l6 -10 -4 2 5 -10 -3 1 6 -16 6 16 -3 -1 5 10 -4 -2 6 10Z" fill="#e3c58f"/>
+      <path d="M0 -5v-22l4 8 -3 -1 4 7 -4 -1 6 9Z" fill="url(#shade)"/>
+    </g>
+    <g id="grove">
+      <use xlink:href="#tree" transform="translate(2 -11) scale(.87)"/>
+      <use xlink:href="#pine" x="17" y="-9"/>
+      <use xlink:href="#tree" transform="translate(33 -13) scale(.75)"/>
+      <use xlink:href="#tree" x="24" y="3"/>
+      <use xlink:href="#pine" transform="translate(8 5) scale(.72)"/>
+      <path d="M-11 0h10m-3 4h7m14 3h13m6 -5h9" fill="none" stroke="#73512d" stroke-width="1.5"/>
+    </g>
+    <g id="hall" stroke-linejoin="round" stroke="#4c2b14" stroke-width="1.8">
+      <path d="M-39 -5L-13 -21 55 -3 28 16Z" fill="url(#shade)" stroke="none"/>
+      <path d="M-37 -31L14 -15V11L-37 -5Z" fill="#fbe4b0"/>
+      <path d="M14 -15L37 -33V-7L14 11Z" fill="#c59558"/>
+      <path d="M-38 -31L-18 -49L38 -33L14 -15Z" fill="#f3d9a3"/>
+      <path d="M-39 -31L-19 -51L27 -38L14 -15Z" fill="#c6904d"/>
+      <path d="M-39 -31L-19 -51L27 -38L14 -15Z" fill="url(#shade)"/>
+      <path d="M-37 -26L14 -10 36 -28M-37 -10L14 6 36 -11M-37 -18L14 -2 36 -19M17 -20L27 -35 35 -32" fill="none" stroke-width="1.2"/>
+      <path d="M-34 -24v12l45 14v-12Z" fill="url(#windows)" stroke="none"/>
+      <path d="M-32 -23v10m8 -8v10m8 -7v10m8 -8v10m8 -7v10m8 -8v10m11 -11v10m6 -16v11m6 -16v11" stroke-width="3.3"/>
+      <path d="M-13 2v-11q5 -6 9 2v12Z" fill="#5e3715"/>
+    </g>
+    <g id="tower" stroke="#4c2b14" stroke-width="2" stroke-linejoin="round">
+      <path d="M-14 -37L3 -32V6L-14 1ZM3 -32L15 -42V-4L3 6Z" fill="#f6db98"/>
+      <path d="M3 -32L15 -42V-4L3 6Z" fill="url(#shade)"/>
+      <path d="M-16 -37L-1 -64L16 -42 3 -30Z" fill="#92602a"/>
+      <path d="M-15 -37L-1 -64 3 -30Z" fill="#e2ae50"/>
+      <path d="M-1 -64v-12l11 4 -11 4M-14 -29L3 -24 15 -34M-14 -17L3 -12 15 -22" fill="none"/>
+      <path d="M-10 -25v6m8 -4v6m9 -7v6m4 -10v6M-9 2v-11q3 -7 7 1V4" stroke-width="2.8"/>
+    </g>
+    <g id="roof" stroke="#6c4522" stroke-width="1.65" stroke-linejoin="round">
+      <path d="M-22 -17L9 -6 23 -16V0L9 9 -22 -1Z" fill="#edce91"/>
+      <path d="M-22 -17L-9 -28 23 -16 9 -6Z" fill="#ffebb7"/>
+      <path d="M-17 -17l9 -7 23 8 -8 6Z" fill="url(#shade)"/>
+      <path d="M-17 -12v7m6 -5v7m6 -5v7m6 -6v8m7 -5V9m5 -13v8m5 -12v8" fill="none" stroke-width="2.3"/>
+    </g>
+    <g id="gable" stroke="#63401e" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M-27 -19L3 -10 22 -21V-6L3 7 -27 -3Z" fill="#edce91"/>
+      <path d="M-29 -19L-16 -35 15 -26 4 -9Z" fill="#cf9f5a"/>
+      <path d="M-29 -19L-16 -35 15 -26 4 -9Z" fill="url(#shade)"/>
+      <path d="M4 -9L15 -26 24 -20 4 -8Z" fill="#f6db98"/>
+      <path d="M-22 -13v6m7 -4v6m7 -4v6m7 -4v6M10 -7v9m7 -14v9" stroke-width="2.5"/>
+      <path d="M-29 0L3 10 26 -4M11 9l11 -7" fill="none" stroke-width=".9"/>
+    </g>
+    <g id="block">
+      <use xlink:href="#gable" x="4" y="-30"/>
+      <use xlink:href="#roof" x="20" y="-11"/>
+      <use xlink:href="#roof" x="-16" y="-3"/>
+    </g>
+    <g id="spark" fill="#fff3ac" stroke="#ac6c1e" stroke-width="1.8">
+      <path d="M0 -16Q1 -1 11 0Q1 1 0 16Q-1 1 -11 0Q-1 -1 0 -16Z"/>
+    </g>
+  </defs>
+  <!-- Uniform projection of the supplied local reference. North is up. -->
+  <g mask="url(#sides)"><g mask="url(#ends)">
+    <g transform="translate(55 78) scale(.73)" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Water, southern green belt, field boundaries and woodland. -->
+      <g stroke="#795329" stroke-width="2.1" opacity=".73">
+        <path d="M136 484Q154 382 192 326L228 294 307 319 285 389 261 423 284 480 244 531 203 456 182 444Z
+          M1321 -15Q1450 98 1523 177T1640 205V228Q1570 217 1510 189L1439 116 1299 -7Z
+          M1554 313L1608 337 1593 417 1530 401Z" fill="url(#water)"/>
+        <path d="M145 487Q161 376 199 330L228 302 300 323 279 387 252 423 276 476 247 519
+          M1540 394L1559 325 1601 341" fill="none" stroke-width="1.3"/>
+      </g>
+      <g fill="url(#fields)" stroke="#855e33" opacity=".58" stroke-width="1.3">
+        <path d="M513 433L826 481 784 617 756 726 608 765 557 623Z"/>
+        <path d="M844 500L969 530 943 651 836 648 789 624Z M975 539L1119 564 1072 752 988 714 908 725Z"/>
+        <path d="M445 338L516 493 557 678 415 635 386 560 351 508Z M293 209L403 53 477 76 440 246Z"/>
+        <path d="M552 31L845 2 902 75 792 232 653 146Z M1373 388L1409 264 1516 225 1519 484 1423 535Z"/>
+      </g>
+      <g fill="none" stroke="#79481d" stroke-width="1.3" opacity=".49">
+        <path d="M577 634L668 612 723 655 785 621M627 452L595 531 652 560 619 624M760 503L744 595 788 619M864 534L835 648 849 693M821 593L948 618M923 625L906 722 848 715M908 672L1037 694 1041 733M1014 555L984 711M955 621L1082 647M1125 595L1065 565 1044 577 1009 576M430 550L493 561 516 644M1330 695L1478 746 1510 680M1371 686L1332 789"/>
+      </g>
+      <!-- The main diagonal avenue, campus frontage and junctions. -->
+      <defs>
+        <path id="avenue" d="M377 -48C467 24 548 153 694 239C820 310 911 353 1001 409C1198 525 1448 632 1661 705"/>
+        <path id="lanes" d="M160 268L253 197 334 91 414 12M253 197Q290 243 333 284L418 317Q454 339 467 258L473 165 523 49
+        M430 318Q444 356 482 392L517 473 552 653 591 778
+        M458 309Q488 325 504 338C541 371 514 420 589 429L694 452 817 477 872 505 938 518 979 541
+        M628 432L706 301M836 482L901 377M708 302L840 366 892 391M686 247L744 281 877 355 1013 430 1166 516
+        M646 173L708 70 769 -10M703 68L775 128 926 216M831 287L961 45 913 6M986 380L1105 192 1174 83 1221 7
+        M1013 383L1190 103 1275 28M1235 135L1104 354 1090 389M1284 145L1196 312 1145 403
+        M1107 350L1185 372 1217 359 1230 333 1322 217 1375 240 1420 326 1390 447 1349 552
+        M1223 340L1295 391 1354 461 1356 496 1341 551 1283 530 1208 500
+        M1403 505Q1448 575 1512 559L1649 530M1198 539L1159 618 1100 725 1200 756 1271 623M1159 615L1300 668 1369 691 1403 618
+        M1112 518L1087 621 1070 756 1091 779M825 474L781 619 756 729"/>
+      </defs>
+      <g fill="none">
+        <use xlink:href="#lanes" stroke="#70471e" stroke-width="8" opacity=".8"/>
+        <use xlink:href="#lanes" stroke="#f4e2b5" stroke-width="5"/>
+        <use xlink:href="#avenue" stroke="#795024" stroke-width="53" stroke-dasharray="1 6" opacity=".6"/>
+        <use xlink:href="#avenue" stroke="#5a361a" stroke-width="39"/>
+        <use xlink:href="#avenue" stroke="#e5c58a" stroke-width="35"/>
+        <use xlink:href="#avenue" stroke="#704623" stroke-width="27"/>
+        <use xlink:href="#avenue" stroke="#fff0c7" stroke-width="24"/>
+        <use xlink:href="#avenue" stroke="#71441c" stroke-width="5"/>
+        <use xlink:href="#avenue" stroke="#dda952" stroke-width="2.4"/>
+      </g>
+      <!-- Symbolic engraved groups mark the visible developed and green areas. -->
+      <g opacity=".7">
+        <use xlink:href="#block" transform="translate(215 112) scale(1.25)"/>
+        <use xlink:href="#block" transform="translate(285 85) scale(1.16)"/>
+        <use xlink:href="#block" transform="translate(205 200) scale(0.78)"/>
+        <use xlink:href="#block" transform="translate(363 399) scale(1)"/>
+        <use xlink:href="#block" transform="translate(333 451) scale(0.85)"/>
+        <use xlink:href="#block" transform="translate(389 529) scale(0.82)"/>
+        <use xlink:href="#block" transform="translate(477 606) scale(0.8)"/>
+        <use xlink:href="#block" transform="translate(413 674) scale(0.86)"/>
+        <use xlink:href="#block" transform="translate(365 755) scale(1)"/>
+        <use xlink:href="#block" transform="translate(521 728) scale(1.08)"/>
+        <use xlink:href="#block" transform="translate(635 742) scale(0.9)"/>
+        <use xlink:href="#block" transform="translate(829 60) scale(1.15)"/>
+        <use xlink:href="#block" transform="translate(905 105) scale(1)"/>
+        <use xlink:href="#block" transform="translate(985 149) scale(0.86)"/>
+        <use xlink:href="#block" transform="translate(1022 92) scale(1)"/>
+        <use xlink:href="#block" transform="translate(1074 84) scale(0.88)"/>
+        <use xlink:href="#block" transform="translate(1203 77) scale(0.95)"/>
+        <use xlink:href="#block" transform="translate(1320 68) scale(1.23)"/>
+        <use xlink:href="#block" transform="translate(1292 138) scale(0.95)"/>
+        <use xlink:href="#block" transform="translate(1233 235) scale(1.05)"/>
+        <use xlink:href="#block" transform="translate(1335 286) scale(1.04)"/>
+        <use xlink:href="#block" transform="translate(1307 330) scale(0.93)"/>
+        <use xlink:href="#block" transform="translate(1263 415) scale(1.06)"/>
+        <use xlink:href="#block" transform="translate(1469 481) scale(0.95)"/>
+        <use xlink:href="#block" transform="translate(1133 567) scale(0.73)"/>
+        <use xlink:href="#block" transform="translate(1463 718) scale(0.88)"/>
+        <use xlink:href="#roof" transform="translate(390 435) scale(0.7)"/>
+        <use xlink:href="#roof" transform="translate(325 530) scale(0.5)"/>
+        <use xlink:href="#gable" transform="translate(425 500) scale(0.76)"/>
+        <use xlink:href="#roof" transform="translate(366 608) scale(0.7)"/>
+        <use xlink:href="#roof" transform="translate(459 580) scale(0.52)"/>
+        <use xlink:href="#gable" transform="translate(487 689) scale(0.82)"/>
+        <use xlink:href="#roof" transform="translate(514 620) scale(0.61)"/>
+        <use xlink:href="#roof" transform="translate(652 675) scale(0.68)"/>
+        <use xlink:href="#gable" transform="translate(685 732) scale(0.75)"/>
+        <use xlink:href="#roof" transform="translate(785 751) scale(1)"/>
+        <use xlink:href="#roof" transform="translate(870 689) scale(0.64)"/>
+        <use xlink:href="#gable" transform="translate(1017 676) scale(0.88)"/>
+        <use xlink:href="#roof" transform="translate(1041 617) scale(0.58)"/>
+        <use xlink:href="#roof" transform="translate(1330 522) scale(0.75)"/>
+        <use xlink:href="#gable" transform="translate(1519 499) scale(0.86)"/>
+        <use xlink:href="#roof" transform="translate(1538 231) scale(0.84)"/>
+        <use xlink:href="#roof" transform="translate(1214 303) scale(1)"/>
+        <use xlink:href="#gable" transform="translate(1259 291) scale(0.77)"/>
+        <use xlink:href="#roof" transform="translate(1223 188) scale(1)"/>
+        <use xlink:href="#roof" transform="translate(1190 225) scale(1)"/>
+        <use xlink:href="#gable" transform="translate(1377 339) scale(0.9)"/>
+        <use xlink:href="#roof" transform="translate(1306 368) scale(0.86)"/>
+        <use xlink:href="#roof" transform="translate(992 114) scale(0.82)"/>
+        <use xlink:href="#gable" transform="translate(920 169) scale(1)"/>
+        <use xlink:href="#roof" transform="translate(897 215) scale(0.9)"/>
+        <use xlink:href="#roof" transform="translate(845 193) scale(0.9)"/>
+        <use xlink:href="#gable" transform="translate(766 69) scale(1)"/>
+        <use xlink:href="#roof" transform="translate(741 112) scale(1)"/>
+        <use xlink:href="#roof" transform="translate(987 551) scale(0.65)"/>
+        <use xlink:href="#gable" transform="translate(1038 537) scale(0.58)"/>
+        <use xlink:href="#grove" transform="translate(191 189) scale(1.32)"/>
+        <use xlink:href="#grove" transform="translate(210 251) scale(1)"/>
+        <use xlink:href="#grove" transform="translate(276 266) scale(0.81)"/>
+        <use xlink:href="#grove" transform="translate(314 203) scale(0.95)"/>
+        <use xlink:href="#grove" transform="translate(370 140) scale(0.76)"/>
+        <use xlink:href="#grove" transform="translate(393 204) scale(1)"/>
+        <use xlink:href="#grove" transform="translate(249 284) scale(1)"/>
+        <use xlink:href="#grove" transform="translate(288 508) scale(1)"/>
+        <use xlink:href="#grove" transform="translate(347 361) scale(0.92)"/>
+        <use xlink:href="#grove" transform="translate(372 471) scale(0.82)"/>
+        <use xlink:href="#grove" transform="translate(415 407) scale(0.82)"/>
+        <use xlink:href="#grove" transform="translate(437 478) scale(1.22)"/>
+        <use xlink:href="#grove" transform="translate(463 447) scale(1)"/>
+        <use xlink:href="#grove" transform="translate(481 502) scale(1)"/>
+        <use xlink:href="#grove" transform="translate(502 548) scale(0.97)"/>
+        <use xlink:href="#grove" transform="translate(533 478) scale(1.21)"/>
+        <use xlink:href="#grove" transform="translate(562 513) scale(1)"/>
+        <use xlink:href="#grove" transform="translate(585 484) scale(1)"/>
+        <use xlink:href="#grove" transform="translate(622 490) scale(0.94)"/>
+        <use xlink:href="#grove" transform="translate(667 501) scale(1.06)"/>
+        <use xlink:href="#grove" transform="translate(714 524) scale(0.73)"/>
+        <use xlink:href="#grove" transform="translate(528 404) scale(0.65)"/>
+        <use xlink:href="#grove" transform="translate(576 416) scale(0.69)"/>
+        <use xlink:href="#grove" transform="translate(683 422) scale(0.63)"/>
+        <use xlink:href="#grove" transform="translate(470 145) scale(0.96)"/>
+        <use xlink:href="#grove" transform="translate(540 201) scale(0.58)"/>
+        <use xlink:href="#grove" transform="translate(636 126) scale(0.76)"/>
+        <use xlink:href="#grove" transform="translate(723 62) scale(1)"/>
+        <use xlink:href="#grove" transform="translate(788 189) scale(0.79)"/>
+        <use xlink:href="#grove" transform="translate(732 224) scale(0.6)"/>
+        <use xlink:href="#grove" transform="translate(845 270) scale(0.74)"/>
+        <use xlink:href="#grove" transform="translate(928 286) scale(0.7)"/>
+        <use xlink:href="#grove" transform="translate(974 324) scale(0.58)"/>
+        <use xlink:href="#grove" transform="translate(1106 159) scale(0.67)"/>
+        <use xlink:href="#grove" transform="translate(1007 227) scale(0.56)"/>
+        <use xlink:href="#grove" transform="translate(1221 182) scale(0.6)"/>
+        <use xlink:href="#grove" transform="translate(1164 348) scale(0.68)"/>
+        <use xlink:href="#grove" transform="translate(1315 196) scale(0.7)"/>
+        <use xlink:href="#grove" transform="translate(1358 142) scale(0.94)"/>
+        <use xlink:href="#grove" transform="translate(1400 208) scale(1.16)"/>
+        <use xlink:href="#grove" transform="translate(1434 261) scale(1)"/>
+        <use xlink:href="#grove" transform="translate(1389 288) scale(0.76)"/>
+        <use xlink:href="#grove" transform="translate(1463 322) scale(1.03)"/>
+        <use xlink:href="#grove" transform="translate(1420 366) scale(1.14)"/>
+        <use xlink:href="#grove" transform="translate(1457 389) scale(0.96)"/>
+        <use xlink:href="#grove" transform="translate(1398 414) scale(1.18)"/>
+        <use xlink:href="#grove" transform="translate(1370 508) scale(0.75)"/>
+        <use xlink:href="#grove" transform="translate(1428 530) scale(1)"/>
+        <use xlink:href="#grove" transform="translate(1496 535) scale(0.94)"/>
+        <use xlink:href="#grove" transform="translate(1454 587) scale(1.05)"/>
+        <use xlink:href="#grove" transform="translate(1526 597) scale(0.93)"/>
+        <use xlink:href="#grove" transform="translate(1018 476) scale(0.62)"/>
+        <use xlink:href="#grove" transform="translate(1073 508) scale(0.55)"/>
+        <use xlink:href="#grove" transform="translate(1112 720) scale(0.76)"/>
+        <use xlink:href="#grove" transform="translate(989 785) scale(0.84)"/>
+        <use xlink:href="#grove" transform="translate(853 758) scale(0.89)"/>
+        <use xlink:href="#grove" transform="translate(613 714) scale(0.7)"/>
+        <use xlink:href="#grove" transform="translate(485 744) scale(1)"/>
+        <use xlink:href="#grove" transform="translate(410 624) scale(0.6)"/>
+        <use xlink:href="#grove" transform="translate(319 562) scale(0.93)"/>
+        <use xlink:href="#grove" transform="translate(973 463) scale(0.7)"/>
+        <use xlink:href="#grove" transform="translate(1072 556) scale(0.88)"/>
+        <use xlink:href="#grove" transform="translate(1034 584) scale(0.61)"/>
+        <use xlink:href="#grove" transform="translate(1067 643) scale(0.66)"/>
+        <use xlink:href="#grove" transform="translate(934 708) scale(0.7)"/>
+        <use xlink:href="#grove" transform="translate(807 713) scale(0.93)"/>
+        <use xlink:href="#grove" transform="translate(821 652) scale(0.65)"/>
+        <use xlink:href="#grove" transform="translate(645 549) scale(0.72)"/>
+        <use xlink:href="#grove" transform="translate(579 564) scale(0.76)"/>
+        <use xlink:href="#grove" transform="translate(574 600) scale(0.82)"/>
+        <use xlink:href="#grove" transform="translate(696 555) scale(0.79)"/>
+        <use xlink:href="#grove" transform="translate(542 662) scale(0.94)"/>
+        <use xlink:href="#grove" transform="translate(694 690) scale(0.75)"/>
+        <use xlink:href="#grove" transform="translate(462 548) scale(0.92)"/>
+        <use xlink:href="#grove" transform="translate(345 527) scale(0.83)"/>
+        <use xlink:href="#grove" transform="translate(442 578) scale(0.85)"/>
+        <use xlink:href="#grove" transform="translate(449 621) scale(0.9)"/>
+        <use xlink:href="#grove" transform="translate(365 226) scale(0.72)"/>
+        <use xlink:href="#grove" transform="translate(413 246) scale(0.66)"/>
+        <use xlink:href="#grove" transform="translate(466 244) scale(0.74)"/>
+        <use xlink:href="#grove" transform="translate(427 341) scale(0.53)"/>
+        <use xlink:href="#grove" transform="translate(540 335) scale(0.65)"/>
+        <use xlink:href="#grove" transform="translate(612 400) scale(0.7)"/>
+        <use xlink:href="#grove" transform="translate(562 370) scale(0.76)"/>
+        <use xlink:href="#grove" transform="translate(867 288) scale(0.6)"/>
+        <use xlink:href="#grove" transform="translate(1024 326) scale(0.71)"/>
+        <use xlink:href="#grove" transform="translate(1047 365) scale(0.55)"/>
+        <use xlink:href="#grove" transform="translate(1089 402) scale(0.72)"/>
+        <use xlink:href="#grove" transform="translate(1138 389) scale(0.62)"/>
+        <use xlink:href="#grove" transform="translate(1194 448) scale(0.64)"/>
+        <use xlink:href="#grove" transform="translate(1222 414) scale(0.92)"/>
+        <use xlink:href="#grove" transform="translate(1263 457) scale(0.77)"/>
+        <use xlink:href="#grove" transform="translate(1313 416) scale(0.7)"/>
+        <use xlink:href="#grove" transform="translate(1149 215) scale(0.67)"/>
+        <use xlink:href="#grove" transform="translate(1237 165) scale(0.74)"/>
+        <use xlink:href="#grove" transform="translate(1358 382) scale(0.71)"/>
+        <use xlink:href="#grove" transform="translate(1344 555) scale(0.51)"/>
+        <use xlink:href="#grove" transform="translate(1374 552) scale(0.65)"/>
+        <use xlink:href="#grove" transform="translate(1508 461) scale(0.76)"/>
+        <use xlink:href="#grove" transform="translate(1434 708) scale(0.8)"/>
+        <use xlink:href="#grove" transform="translate(1365 749) scale(0.75)"/>
+        <use xlink:href="#grove" transform="translate(1155 604) scale(0.61)"/>
+      </g>
+      <!-- Academic buildings, with the other side of the avenue drawn more lightly. -->
+      <g opacity=".83">
+        <use xlink:href="#roof" transform="translate(505 173) scale(1)"/>
+        <use xlink:href="#roof" transform="translate(542 198) scale(1)"/>
+        <use xlink:href="#gable" transform="translate(500 233) scale(1.25)"/>
+        <use xlink:href="#roof" transform="translate(442 166) scale(1)"/>
+        <use xlink:href="#roof" transform="translate(421 111) scale(1)"/>
+        <use xlink:href="#gable" transform="translate(574 345) scale(0.84)"/>
+        <use xlink:href="#roof" transform="translate(611 362) scale(1)"/>
+        <use xlink:href="#roof" transform="translate(889 311) scale(0.67)"/>
+        <use xlink:href="#gable" transform="translate(933 297) scale(0.85)"/>
+        <use xlink:href="#roof" transform="translate(951 276) scale(1)"/>
+        <use xlink:href="#roof" transform="translate(977 233) scale(0.82)"/>
+        <use xlink:href="#gable" transform="translate(1000 218) scale(0.78)"/>
+        <use xlink:href="#roof" transform="translate(1035 161) scale(1)"/>
+        <use xlink:href="#roof" transform="translate(1068 225) scale(1)"/>
+        <use xlink:href="#gable" transform="translate(1045 277) scale(0.89)"/>
+        <use xlink:href="#roof" transform="translate(1008 307) scale(0.81)"/>
+        <use xlink:href="#roof" transform="translate(966 334) scale(0.89)"/>
+        <use xlink:href="#gable" transform="translate(977 369) scale(1)"/>
+        <use xlink:href="#roof" transform="translate(1104 282) scale(1)"/>
+        <use xlink:href="#roof" transform="translate(1102 324) scale(0.76)"/>
+        <use xlink:href="#gable" transform="translate(1124 250) scale(0.72)"/>
+        <use xlink:href="#roof" transform="translate(1175 295) scale(0.92)"/>
+        <use xlink:href="#roof" transform="translate(1089 380) scale(0.83)"/>
+        <use xlink:href="#gable" transform="translate(1055 403) scale(0.75)"/>
+        <use xlink:href="#roof" transform="translate(1130 435) scale(1)"/>
+        <use xlink:href="#roof" transform="translate(1192 419) scale(0.76)"/>
+        <use xlink:href="#gable" transform="translate(1178 458) scale(0.7)"/>
+        <use xlink:href="#roof" transform="translate(1258 483) scale(0.72)"/>
+        <use xlink:href="#roof" transform="translate(1292 491) scale(0.78)"/>
+        <use xlink:href="#gable" transform="translate(1314 518) scale(0.86)"/>
+        <use xlink:href="#roof" transform="translate(987 518) scale(1.11)"/>
+        <use xlink:href="#roof" transform="translate(1010 487) scale(0.94)"/>
+        <use xlink:href="#gable" transform="translate(1142 706) scale(0.93)"/>
+        <use xlink:href="#roof" transform="translate(1163 669) scale(1.08)"/>
+        <use xlink:href="#roof" transform="translate(1208 736) scale(0.86)"/>
+        <use xlink:href="#gable" transform="translate(1303 650) scale(0.85)"/>
+      </g>
+      <g>
+        <use xlink:href="#hall" transform="translate(426 310) scale(.97)"/>
+        <use xlink:href="#tower" transform="translate(442 289) scale(.71)"/>
+        <use xlink:href="#hall" transform="translate(683 339) scale(1.05)"/>
+        <use xlink:href="#hall" transform="translate(758 364) scale(1.19)"/>
+        <use xlink:href="#tower" transform="translate(723 322) scale(.88)"/>
+        <use xlink:href="#hall" transform="translate(690 402) scale(.85)"/>
+        <use xlink:href="#hall" transform="translate(765 428) scale(1.13)"/>
+        <use xlink:href="#tower" transform="translate(716 417) scale(.83)"/>
+        <use xlink:href="#roof" x="806" y="408"/>
+        <use xlink:href="#roof" x="797" y="449"/>
+        <use xlink:href="#hall" transform="translate(1206 597) scale(.85)"/>
+        <use xlink:href="#hall" transform="translate(1266 617) scale(.76)"/>
+        <use xlink:href="#tower" transform="translate(1335 660) scale(.95)"/>
+        <use xlink:href="#hall" transform="translate(1376 673) scale(1.17)"/>
+      </g>
+      <g fill="none" stroke="#9d651b">
+        <circle cx="899" cy="449" r="119" stroke-dasharray="1 8" stroke-width="2.8"/>
+        <circle cx="899" cy="449" r="95" stroke-width="1.6"/>
+        <circle cx="899" cy="449" r="90" stroke-width=".9"/>
+        <circle cx="899" cy="449" r="103" fill="url(#halo)" stroke="none"/>
+      </g>
+      <!-- UEM, centered on the campus pin just south of the avenue. -->
+      <g transform="translate(899 449)">
+        <path d="M-36 -42L13 -27 41 -41 61 -28 30 47 -23 34 -54 21Z" fill="#ffe79e" stroke="#7f4b19" stroke-width="2"/>
+        <use xlink:href="#hall" transform="translate(24 -9) scale(1.11)"/>
+        <use xlink:href="#tower" transform="translate(56 6) scale(1.05)"/>
+        <use xlink:href="#hall" transform="translate(-23 13) scale(1.14)"/>
+        <use xlink:href="#tower" transform="translate(-54 16) scale(.92)"/>
+        <use xlink:href="#hall" transform="translate(10 43) scale(1.42)"/>
+        <use xlink:href="#tower" transform="translate(-33 35) scale(.85)"/>
+        <use xlink:href="#tower" transform="translate(43 45) scale(1.08)"/>
+      </g>
+      <!-- Celestial ornament and lettering. -->
+      <g fill="none" stroke="#995f14" stroke-width="1.6" opacity=".85">
+        <path d="M535 532Q562 572 612 558T704 607M1090 183Q1065 238 1127 263T1160 326M1347 194Q1391 244 1472 170" stroke-dasharray="1 8"/>
+        <path d="M367 152q16 -9 27 1 8 -12 21 -13M395 166q9 -6 16 2 6 -8 17 -9M1334 412q12 -8 23 0 7 -12 21 -12"/>
+      </g>
+        <use xlink:href="#spark" transform="translate(531 530) scale(0.79)"/>
+        <use xlink:href="#spark" transform="translate(608 558) scale(1)"/>
+        <use xlink:href="#spark" transform="translate(704 607) scale(0.6)"/>
+        <use xlink:href="#spark" transform="translate(1090 183) scale(1)"/>
+        <use xlink:href="#spark" transform="translate(1127 263) scale(0.82)"/>
+        <use xlink:href="#spark" transform="translate(1160 326) scale(0.59)"/>
+        <use xlink:href="#spark" transform="translate(1347 194) scale(1.21)"/>
+        <use xlink:href="#spark" transform="translate(1417 209) scale(0.67)"/>
+        <use xlink:href="#spark" transform="translate(1472 170) scale(1)"/>
+        <use xlink:href="#spark" transform="translate(823 375) scale(0.73)"/>
+        <use xlink:href="#spark" transform="translate(996 414) scale(1)"/>
+        <use xlink:href="#spark" transform="translate(790 458) scale(0.8)"/>
+        <use xlink:href="#spark" transform="translate(1070 566) scale(0.85)"/>
+        <use xlink:href="#spark" transform="translate(963 684) scale(1.04)"/>
+        <use xlink:href="#spark" transform="translate(657 732) scale(0.75)"/>
+        <use xlink:href="#spark" transform="translate(525 264) scale(0.6)"/>
+        <use xlink:href="#spark" transform="translate(382 139) scale(0.68)"/>
+        <use xlink:href="#spark" transform="translate(396 368) scale(0.58)"/>
+        <use xlink:href="#spark" transform="translate(1363 725) scale(0.78)"/>
+      <g fill="url(#wash)">
+        <ellipse cx="1040" cy="103" rx="236" ry="103"/>
+        <ellipse cx="450" cy="363" rx="93" ry="38"/>
+        <ellipse cx="574" cy="277" rx="147" ry="60"/>
+        <ellipse cx="1190" cy="689" rx="180" ry="61"/>
+      </g>
+      <g transform="translate(1040 108)" fill="none" stroke="#825420" stroke-width="1.7">
+        <path d="M-151 29q-30 -27 -2 -52 8 -8 23 -11h59q51 0 71 -18 18 18 72 18h58q15 3 23 11 28 25 -2 52M-139 35q-28 -6 -10 -26 10 -9 14 0 -6 10 -14 2M139 35q28 -6 10 -26 -10 -9 -14 0 6 10 14 2"/>
+        <path d="M-130 -39q-25 3 -37 16m297 -16q25 3 37 16M-94 41Q-74 57 0 58 74 57 94 41"/>
+        <use xlink:href="#spark" y="-48"/><use xlink:href="#spark" y="58" transform="translate(0 15) scale(.74)"/>
+      </g>
+      <g text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" fill="#502d15" font-weight="bold" stroke="#f7e5bf" stroke-width="8" paint-order="stroke fill">
+        <text x="1040" y="107" font-size="34" letter-spacing="7">NEW TOWN</text>
+        <text x="1043" y="143" font-size="25" letter-spacing="6">KOLKATA</text>
+        <text x="451" y="371" font-size="30" letter-spacing="3">IAER</text>
+        <text x="578" y="272" font-size="34" font-style="italic">St. Xavier’s</text>
+        <text x="578" y="302" font-size="24" letter-spacing="2">UNIVERSITY</text>
+        <text x="1181" y="683" font-size="32" font-style="italic">IIT Kharagpur</text>
+        <text x="1181" y="716" font-size="22" letter-spacing="2">RESEARCH PARK</text>
+      </g>
+      <path d="M911 128q14 -4 30 6 -17 -3 -31 4m258 -10q-14 -4 -30 6 17 -3 31 4" fill="none" stroke="#83521e" stroke-width="2"/>
+    </g>
+  </g></g>
+</svg>

@@ -1,4 +1,5 @@
 import "./globals.css";
+import { heroFrame } from "@/rendering/heroAssets";
 export const metadata = {
   title: "InnoFusion 4.0 | UEM Kolkata",
   description:
@@ -19,7 +20,7 @@ export default function RootLayout({
           href="/assets/fonts/inter.woff2"
           crossOrigin="anonymous"
         />
-        <link rel="preload" as="image" href="/assets/hero/001.jpg" />
+        <link rel="preload" as="image" href={heroFrame("001")} />
       </head>
       <body>{children}</body>
     </html>

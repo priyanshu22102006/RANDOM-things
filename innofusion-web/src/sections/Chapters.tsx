@@ -34,6 +34,16 @@ export function Hall() {
             <em>hands-on experience</em> with new technologies, and create
             projects with societal impact.
           </p>
+          <p>
+            Established in 2014 and located in New Town, Kolkata, UEM offers
+            students significant industry exposure due to its proximity to top
+            corporates and the Netaji Subhash International Airport. Ranked
+            among India&apos;s top 10 institutes by the NPTEL program, the IEM
+            UEM group is recognized for its industry-focused education,
+            fostering a culture of innovation, discipline, and excellence. With
+            robust placement support, the group ensures promising career starts,
+            consistently securing 1 to 2 job offers per student.
+          </p>
           <a className="button" href="#tracks">
             Continue the journey <b>→</b>
           </a>
@@ -219,10 +229,11 @@ export function Grounds() {
         />
         <div className="scroll">
           <div className="paper">
+            <img loading="lazy" src="/assets/art/map-parchment.webp" alt="" />
             <img
               loading="lazy"
-              src="/assets/art/map.webp"
-              alt="Illustrative campus map, not to scale"
+              src="/assets/art/uem-campus.svg"
+              alt="UEM Kolkata in New Town, southeast of St. Xavier’s University and northwest of IIT Kharagpur Research Park. Illustrative map, not to scale."
             />
             <svg viewBox="0 0 100 48" aria-hidden="true">
               <path
@@ -240,6 +251,14 @@ export function Grounds() {
               />
               <circle cx="52" cy="20.5" r="1.2" fill="#ffce5c" />
             </svg>
+            <img loading="lazy" src="/assets/art/uem-banner.svg" alt="" />
+            <a
+              className="hit"
+              href={event.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open University of Engineering and Management (UEM), Kolkata in Google Maps (new tab)"
+            />
           </div>
           {[0, 1].map((n) => (
             <img
@@ -250,28 +269,6 @@ export function Grounds() {
               alt=""
             />
           ))}
-          {event.mapsUrl && (
-            <a
-              className="hit"
-              tabIndex={-1}
-              href={event.mapsUrl}
-              aria-label="University location"
-            />
-          )}
-        </div>
-        <div className="destination">
-          <div>
-            <small>The destination</small>
-            <h3>University of Engineering and Management (UEM)</h3>
-            <p>New Town, Kolkata, West Bengal, India</p>
-          </div>
-          {event.mapsUrl ? (
-            <a className="button" href={event.mapsUrl}>
-              Open in Google Maps ↗
-            </a>
-          ) : (
-            <p>Map link pending</p>
-          )}
         </div>
         <small>Illustrative map · Not to scale</small>
       </div>

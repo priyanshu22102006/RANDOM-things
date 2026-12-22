@@ -15,7 +15,18 @@ export default function Motion() {
     const media = gsap.matchMedia();
     const active = activeIndex(milestones, activeId);
     const line = document.querySelector<HTMLElement>(".guide i")!;
+    const items = document.querySelectorAll<HTMLElement>(".journey li");
+    const notice = document.querySelector<HTMLElement>("#timeline .notice");
     const fill = (p: number) => {
+      // Draw the neutral guide and reveal each row as it reaches the marker.
+      line.parentElement!.style.setProperty("--draw", p * 100 + "%");
+      const row = p * items.length;
+      if (notice) notice.style.opacity = String(range(row, 0, 0.45));
+      items.forEach((item, i) => {
+        item.style.setProperty("--shown", String(range(row, i + 0.1, i + 0.9)));
+      });
+
+      // Only the configured event can extend the gold stroke.
       const height = lineFraction(p, active, milestones.length) * 100 + "%";
       line.style.height = height;
       line.parentElement!.style.setProperty("--progress", height);
@@ -69,6 +80,7 @@ export default function Motion() {
         start: "top 85%",
         end: "bottom 70%",
         onUpdate: (t) => fill(t.progress),
+        onRefresh: (t) => fill(t.progress),
       });
       fill(t.progress);
       gsap.utils.toArray<HTMLElement>(".reveal").forEach((el, i) =>

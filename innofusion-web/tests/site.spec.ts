@@ -40,6 +40,13 @@ for (const [width, height] of [
     await enter(page);
     const canvas = page.locator("canvas");
     await expect(canvas).toHaveAttribute("data-frame", "001");
+    // At DPR 1 the browser should never have to enlarge the buffer to fill the stage.
+    expect(
+      await canvas.evaluate(
+        (el: HTMLCanvasElement) =>
+          el.width >= el.clientWidth && el.height >= el.clientHeight,
+      ),
+    ).toBe(true);
     await expect(page.locator("h1 img")).toBeHidden();
     await expect(page.locator("header")).toBeHidden();
     await expect(page.locator("a[href='#discovery']")).toBeVisible();
@@ -187,8 +194,13 @@ test("static reduced motion", async ({ page }) => {
   await expect(page.locator("[data-composite]")).toHaveCSS("opacity", "1");
 });
 test("failed sequence and recovery", async ({ page }) => {
-  await page.route("**/hero/*.jpg", (route) => route.abort());
+  let blocked = 0;
+  await page.route(/\/hero\/(?:frames-v2\/)?\d{3}\.(?:jpg|webp)$/, (route) => {
+    blocked++;
+    return route.abort();
+  });
   await enter(page);
+  expect(blocked).toBeGreaterThan(0);
   await expect(page.locator("html")).not.toHaveCSS("overflow", "hidden");
   await scene(page, "#home", 1);
   await expect(page.locator("[data-composite]")).toHaveCSS("opacity", "1");

@@ -113,9 +113,9 @@ header nav,
 .menu {
   display: flex;
   align-items: center;
-  background: #080f1cd9;
+  background: #080f1ca6;
   border: 1px solid #cfced136;
-  border-radius: 12px;
+  border-radius: 24px;
   box-shadow: 0 6px 35px #04041329;
   padding: 0 20px;
 }
@@ -130,7 +130,7 @@ header a:hover {
   width: fit-content;
   height: 52px;
   border: 1px solid #ccdaf241;
-  border-radius: 4px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -166,6 +166,7 @@ header a:hover {
   box-shadow: 0 0 25px #daa9582e;
 }
 header .gold {
+  border-radius: 12px;
   justify-self: end;
   height: 43px;
   min-width: 0;
@@ -174,6 +175,11 @@ header .gold {
 
 .menu {
   display: none;
+  border-radius: 16px;
+}
+#menu {
+  border-radius: 22px;
+  background: #100e1da6;
 }
 dialog {
   padding: 0;

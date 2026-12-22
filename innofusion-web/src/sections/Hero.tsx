@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { Register } from "@/components/Common";
 import { event } from "@/config/event";
 import { mountHero } from "@/animation/hero";
+import { heroFrame, heroLayer } from "@/rendering/heroAssets";
 import s from "./hero.module.css";
 // Horizontal origin, altitude, wingspan, flight period and direction.
 const flock = [
@@ -78,25 +79,16 @@ export default function Hero() {
       <div className={s.stage}>
         <div className={s.sky} />
         <div className={s.frame}>
-          <img
-            data-poster
-            src="/assets/hero/001.jpg"
-            fetchPriority="high"
-            alt=""
-          />
+          <img data-poster src={heroFrame("001")} fetchPriority="high" alt="" />
           <canvas aria-hidden="true" />
           <div className={s.composite} data-composite>
             {["plate", "moon", "castle"].map((name) => (
               <picture data-layer={name} key={name}>
                 <source
                   media="(max-width: 650px) and (orientation:portrait)"
-                  srcSet={"/assets/hero/small/" + name + ".webp"}
+                  srcSet={heroLayer(name, true)}
                 />
-                <img
-                  alt=""
-                  src={"/assets/hero/" + name + ".webp"}
-                  fetchPriority="low"
-                />
+                <img alt="" src={heroLayer(name)} fetchPriority="low" />
               </picture>
             ))}
           </div>
