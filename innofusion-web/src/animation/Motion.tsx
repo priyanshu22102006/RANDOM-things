@@ -72,8 +72,8 @@ export default function Motion() {
       scrub("#grounds", (el, p) => {
         const v = opening(p);
         el.style.setProperty("--edge", 46 * (1 - v) + "%");
-        el.style.setProperty("--mark", String(range(v, 0.65, 0.98)));
-        el.dataset.open = String(v >= 0.99);
+        // The paper clip limits the link to the exposed portion of the map.
+        el.dataset.open = String(v > 0);
       });
       const t = ScrollTrigger.create({
         trigger: ".journey",

@@ -235,22 +235,6 @@ export function Grounds() {
               src="/assets/art/uem-campus.svg"
               alt="UEM Kolkata in New Town, southeast of St. Xavier’s University and northwest of IIT Kharagpur Research Park. Illustrative map, not to scale."
             />
-            <svg viewBox="0 0 100 48" aria-hidden="true">
-              <path
-                d="M18 38 Q27 39 32 33 T46 35 T52 25"
-                fill="none"
-                stroke="#c78925"
-                strokeDasharray="1.2 .6"
-                strokeWidth=".56"
-              />
-              <path
-                fill="#392310"
-                stroke="#ffbf46"
-                strokeWidth=".7"
-                d="M52 26 Q46 18 52 18 Q58 18 52 26Z"
-              />
-              <circle cx="52" cy="20.5" r="1.2" fill="#ffce5c" />
-            </svg>
             <img loading="lazy" src="/assets/art/uem-banner.svg" alt="" />
             <a
               className="hit"

@@ -358,17 +358,12 @@
   overflow: hidden;
 }
 .paper img,
-.paper svg,
-.hit {
+.paper .hit {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-.paper svg {
-  opacity: var(--mark, 1);
-  filter: drop-shadow(0 0 3px #ffbe53);
 }
 .rod {
   position: absolute;
@@ -695,9 +690,6 @@ footer .heading img {
   .paper {
     clip-path: none;
   }
-  .paper svg {
-    opacity: 1;
-  }
   .grounds .hit {
     display: block;
   }
@@ -813,10 +805,6 @@ footer .heading img {
   .paper img {
     width: 120.48%;
     max-width: none;
-    left: -10.24%;
-  }
-  .paper svg {
-    width: 120.48%;
     left: -10.24%;
   }
 }
