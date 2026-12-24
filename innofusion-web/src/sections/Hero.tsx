@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import { Register } from "@/components/Common";
 import { event } from "@/config/event";
+import { heroTrack } from "@/animation/journey";
 import { mountHero } from "@/animation/hero";
 import { heroFrame, heroLayer } from "@/rendering/heroAssets";
 import s from "./hero.module.css";
@@ -74,7 +75,13 @@ export default function Hero() {
   const root = useRef<HTMLElement>(null);
   useEffect(() => mountHero(root.current!), []);
   return (
-    <section ref={root} id="home" className={s.hero} data-loaded="false">
+    <section
+      ref={root}
+      id="home"
+      style={heroTrack}
+      className={s.hero}
+      data-loaded="false"
+    >
       <Loader />
       <div className={s.stage}>
         <div className={s.sky} />
@@ -92,6 +99,12 @@ export default function Hero() {
               </picture>
             ))}
           </div>
+          <img
+            className={s.valley}
+            src="/assets/hero/valley.png"
+            alt=""
+            fetchPriority="low"
+          />
         </div>
         <div className={s.shade} />
         <h1>
@@ -119,6 +132,9 @@ export default function Hero() {
           <small>
             One extraordinary world. <span>Kolkata, India</span>
           </small>
+        </div>
+        <div className={s.beyond} data-caption="beyond">
+          Beyond the castle walls.
         </div>
         <a className={s.discover} href="#discovery">
           Scroll to Discover <b aria-hidden="true">↓</b>

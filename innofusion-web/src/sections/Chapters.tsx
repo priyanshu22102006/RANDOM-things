@@ -1,4 +1,6 @@
 "use client";
+import { hallTrack } from "@/animation/journey";
+import { closedBook, openBook } from "@/rendering/book";
 import { useState } from "react";
 import { Title, Modal } from "@/components/Common";
 import { tracks } from "@/content/copy";
@@ -6,48 +8,69 @@ import { event } from "@/config/event";
 import { milestones, activeId, activeIndex } from "@/config/timeline";
 export function Hall() {
   return (
-    <section id="hall" className="scene">
+    <section id="hall" style={hallTrack} className="scene">
       <span id="about" tabIndex={-1} />
-      <div className="pin hall">
-        <div className="bookSpace" aria-hidden="true">
-          <div className="book">
-            <div className="board" />
-            <div className="block" />
-            <div className="sheet fixed" />
-            {[3, 2, 1, 0].map((i) => (
-              <div key={i} className={"leaf leaf" + i}>
-                <div className={i ? "sheet" : "binding"} />
-                <div className="sheet reverse" />
-              </div>
-            ))}
-            <div className="spine" />
+      <div className="pin hallStage">
+        <div className="hall">
+          <div className="chapterIntro" data-caption="chapter">
+            A new chapter unfolds.
+          </div>
+          <div className="hallContent">
+            <div className="bookSpace" aria-hidden="true">
+              <link
+                rel="preload"
+                as="image"
+                href={closedBook}
+                media="(prefers-reduced-motion: no-preference)"
+                fetchPriority="low"
+              />
+              <div className="bookFrames" />
+              <img
+                src={openBook}
+                alt=""
+                width={1280}
+                height={720}
+                fetchPriority="low"
+                onError={(event) => {
+                  const image = event.currentTarget;
+                  if (image.getAttribute("src") !== closedBook)
+                    image.src = closedBook;
+                }}
+              />
+            </div>
+            <article>
+              <Title name="hall" label="01 / Beyond the ordinary" />
+              <p>
+                InnoFusion is a <em>30-hour hackathon</em> hosted by the
+                University of Engineering and Management (UEM), Kolkata,
+                bringing students from across the country together to devise
+                innovative solutions for <em>real-world problems</em>. This
+                event provides a collaborative space for students to showcase
+                their skills, gain <em>hands-on experience</em> with new
+                technologies, and create projects with societal impact.
+              </p>
+              <p>
+                Established in 2014 and located in New Town, Kolkata, UEM offers
+                students significant industry exposure due to its proximity to
+                top corporates and the Netaji Subhash International Airport.
+                Ranked among India&apos;s top 10 institutes by the NPTEL
+                program, the IEM UEM group is recognized for its
+                industry-focused education, fostering a culture of innovation,
+                discipline, and excellence. With robust placement support, the
+                group ensures promising career starts, consistently securing 1
+                to 2 job offers per student.
+              </p>
+              <a className="button" href="#tracks">
+                Continue the journey <b>→</b>
+              </a>
+            </article>
           </div>
         </div>
-        <article>
-          <Title name="hall" label="01 / Beyond the ordinary" />
-          <p>
-            InnoFusion is a <em>30-hour hackathon</em> hosted by the University
-            of Engineering and Management (UEM), Kolkata, bringing students from
-            across the country together to devise innovative solutions for{" "}
-            <em>real-world problems</em>. This event provides a collaborative
-            space for students to showcase their skills, gain{" "}
-            <em>hands-on experience</em> with new technologies, and create
-            projects with societal impact.
-          </p>
-          <p>
-            Established in 2014 and located in New Town, Kolkata, UEM offers
-            students significant industry exposure due to its proximity to top
-            corporates and the Netaji Subhash International Airport. Ranked
-            among India&apos;s top 10 institutes by the NPTEL program, the IEM
-            UEM group is recognized for its industry-focused education,
-            fostering a culture of innovation, discipline, and excellence. With
-            robust placement support, the group ensures promising career starts,
-            consistently securing 1 to 2 job offers per student.
-          </p>
-          <a className="button" href="#tracks">
-            Continue the journey <b>→</b>
-          </a>
-        </article>
+        <div className="nextChapter" data-caption="imagination">
+          <span>The journey continues</span>
+          Let imagination <br />
+          take form.
+        </div>
       </div>
     </section>
   );

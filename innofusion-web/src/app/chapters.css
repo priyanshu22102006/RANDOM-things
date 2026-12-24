@@ -7,27 +7,100 @@
   position: sticky;
   top: 0;
 }
-#about {
-  background: linear-gradient(black 82%, var(--ink));
+#home,
+#hall {
+  --step: max(5.5px, 1svh);
+}
+@media (max-width: 1100px), (orientation: portrait) {
+  #home,
+  #hall {
+    --step: max(5.2px, 0.92svh);
+  }
+}
+@media (max-width: 600px), (max-height: 500px) {
+  #home,
+  #hall {
+    --step: max(4.8px, 0.84svh);
+  }
+}
+[data-caption] {
+  position: absolute;
+  color: #e3def0;
+  font: 400 clamp(32px, 4.028vw, 78px)/1.103 var(--serif);
+  pointer-events: none;
+  visibility: hidden;
+}
+#home[data-beyond] [data-caption],
+#hall[data-chapter] .chapterIntro,
+#hall[data-next] .nextChapter {
+  visibility: visible;
+}
+.chapterIntro,
+.nextChapter {
+  left: 42.64%;
+  right: 6%;
+}
+.chapterIntro {
+  opacity: var(--chapter, 0);
+  top: 64%;
+}
+.nextChapter {
+  top: 52.22%;
+  font-size: clamp(40px, 5vw, 96px);
+  line-height: 1.028;
+  opacity: var(--imagination, 0);
+}
+.nextChapter span {
+  display: block;
+  color: #c2a16e;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font:
+    500 10px/16px Inter,
+    sans-serif;
+  margin-bottom: 20px;
+}
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  [data-caption] {
+    left: 6.25%;
+    right: 6.25%;
+    font-size: clamp(27px, 8vw, 52px);
+  }
+  .nextChapter {
+    font-size: clamp(34px, 10vw, 64px);
+  }
 }
 .hall {
-  /* Let tall copy scroll out with the stage inside the existing scene travel. */
-  height: auto;
-  min-height: 100svh;
-  display: grid;
-  grid-template-columns: 42% 58%;
-  align-items: center;
-  padding: 7svh 7% 0 0;
   opacity: var(--lit, 1);
   background:
     linear-gradient(0deg, var(--ink), transparent 21%),
     linear-gradient(90deg, #08071033, #08071096 38%, #080710f2 61%),
     url(/assets/art/hall.webp) center/cover;
 }
+.hallContent {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: center;
+  min-height: 100svh;
+  padding: 7svh 7% 0 0;
+  /* Travel only by the actual overflow, including after a font or size change. */
+  transform: translateY(calc(min(0px, 100svh - 100%) * var(--pan, 0)));
+}
 .hall article {
   max-width: 780px;
-  opacity: var(--read, 1);
-  transform: translateY(calc((1 - var(--read, 1)) * 40px));
+}
+.hall .heading {
+  opacity: var(--heading, 1);
+}
+.hall article > p:first-of-type {
+  opacity: var(--first, 1);
+}
+.hall article > p + p,
+.hall .button {
+  opacity: var(--second, 1);
+}
+#hall[data-book-static] article > * {
+  opacity: 1;
 }
 @media (min-width: 741px) and (aspect-ratio > 4/5) and (min-height: 501px) {
   .hall article {
@@ -49,93 +122,19 @@
   width: min(100%, 64svh);
 }
 .bookSpace {
-  perspective: 1100px;
-  display: grid;
-  place-items: center;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
   filter: drop-shadow(0 30px 25px #02010bc9);
 }
-.book {
-  width: 36%;
-  aspect-ratio: 7/9;
-  position: relative;
-  transform-style: preserve-3d;
-  transform: rotateX(calc(25deg + var(--read, 1) * 18deg)) rotateZ(-19deg)
-    translateX(calc(var(--read, 1) * 50%));
-  animation: floatBook 5s infinite ease-in-out alternate;
-  box-shadow: 0 0 60px #ffc96965;
-}
-@keyframes floatBook {
-  to {
-    translate: 0 -14px;
-  }
-}
-.book div {
+.bookSpace img {
   position: absolute;
   inset: 0;
-  border-radius: 2% 5% 5% 2%;
+  width: 100%;
+  height: 100%;
 }
-.board,
-.binding {
-  background: #442525 url(/assets/art/leather.webp) center/cover;
-  border: 2px solid #b38a58;
-}
-.board {
-  transform: translateZ(-14px);
-}
-.block {
-  background: #dcc49b;
-  transform: translateZ(-8px);
-  box-shadow:
-    2px 5px #988262,
-    4px 8px #dabc84,
-    6px 12px #3a2221;
-}
-.leaf {
-  transform-origin: left;
-  transform-style: preserve-3d;
-}
-.leaf0 {
-  transform: translateZ(5px) rotateY(var(--turn0, -179deg));
-}
-.leaf1 {
-  transform: translateZ(4px) rotateY(var(--turn1, -178deg));
-}
-.leaf2 {
-  transform: translateZ(3px) rotateY(var(--turn2, -177deg));
-}
-.leaf3 {
-  transform: translateZ(2px) rotateY(var(--turn3, -176deg));
-}
-.sheet,
-.binding {
-  backface-visibility: hidden;
-  box-shadow:
-    inset 18px 0 26px #34190065,
-    0 3px 4px #39200388;
-}
-.sheet {
-  background:
-    linear-gradient(90deg, #431c0099, transparent 20%),
-    url(/assets/art/paper.webp) center/cover;
-}
-.sheet:after {
-  content: "";
-  position: absolute;
-  inset: 20% 15%;
-  background: repeating-linear-gradient(#6036165c 0 1px, transparent 1px 8px);
-  mask-image: linear-gradient(100deg, #000, transparent 95%);
-}
-.reverse {
-  transform: rotateY(180deg);
-  background-image:
-    linear-gradient(-90deg, #431c0099, transparent 20%),
-    url(/assets/art/paper.webp);
-}
-.book .spine {
-  width: 4%;
-  background: linear-gradient(90deg, #31160a, #a37344, #3a1b12);
-  transform: rotateY(-84deg);
-  transform-origin: left;
+.bookFrames:not(:empty) + img {
+  visibility: hidden;
 }
 #tracks,
 #timeline,
@@ -520,7 +519,7 @@ footer .heading img {
   .treasure {
     min-height: 320px;
   }
-  .hall {
+  .hallContent {
     padding-right: 5%;
   }
   .journey {
@@ -528,25 +527,21 @@ footer .heading img {
   }
 }
 @media (max-width: 740px), (max-aspect-ratio: 4/5) {
-  .hall {
+  .hallContent {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 7svh 7% 3svh;
+    padding: max(65px, 8svh) 7% 1.5svh;
+  }
+  .hall {
     background-position: 25% min(0px, 50%);
     background-repeat: no-repeat;
     background-image:
       linear-gradient(transparent, var(--ink) 54%), url(/assets/art/hall.webp);
   }
   .bookSpace {
-    height: 33svh;
-    flex-shrink: 0;
-    /* Leave room for the rotated corner when the book reaches its width cap. */
-    margin-bottom: clamp(0px, 32vw - 18svh, 5svh);
-    width: 100%;
-  }
-  .book {
-    width: min(32vw, 23svh);
+    width: min(100%, 48svh);
+    margin: 0 auto 1svh;
   }
   .hall article {
     max-width: 540px;
@@ -643,16 +638,26 @@ footer .heading img {
     font-size: 20px;
   }
 }
+@media (max-width: 600px) {
+  .hallContent {
+    padding-inline: 4.8%;
+  }
+  .bookSpace {
+    width: min(74%, 42svh);
+  }
+  .hall article > p {
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+}
 @media (max-height: 700px) {
   .hall .button {
     display: none;
   }
-  .bookSpace {
-    height: 26svh;
-  }
   .hall article > p {
     font-size: 13px;
     line-height: 1.45;
+    margin-bottom: 7px;
   }
   .hall .heading img {
     width: 40svh;
@@ -674,19 +679,6 @@ footer .heading img {
     min-height: 100svh;
     padding-block: 96px;
   }
-  .hall,
-  .hall article {
-    opacity: 1;
-  }
-  .hall article {
-    transform: none;
-  }
-  .leaf {
-    transform: rotateY(-179deg);
-  }
-  .book {
-    transform: rotateX(35deg) rotateZ(-12deg) translateX(50%);
-  }
   .paper {
     clip-path: none;
   }
@@ -699,33 +691,38 @@ footer .heading img {
 }
 #about {
   position: absolute;
-  top: 51%;
+  top: calc(var(--destination) * var(--step));
   outline: none;
 }
 #hall {
   margin-top: -100svh;
-  background: linear-gradient(transparent 100svh, black 103svh, var(--ink) 92%);
+  /* The previous sticky stage has already reached solid ink here. */
   pointer-events: none;
 }
 #hall article {
   pointer-events: auto;
 }
-#hall article:focus-within {
-  opacity: 1;
-}
-#hall:not([data-reading]) article {
-  pointer-events: none;
-}
-@media (min-height: 501px) and (prefers-reduced-motion: no-preference) {
-  #hall::before {
-    content: "";
-    position: sticky;
-    display: block;
-    top: 0;
+@media (prefers-reduced-motion: no-preference) {
+  #hall {
+    height: calc(100svh + var(--travel) * var(--step));
+  }
+  #hall .pin {
     height: 100svh;
-    margin-bottom: -100svh;
-    background: black;
-    opacity: var(--hall-entry, 0);
+    position: sticky;
+    padding-block: 0;
+  }
+  #hall:not([data-reading], [data-book-static]) .button {
+    visibility: hidden;
+  }
+  #hall:not([data-reading], [data-book-static]) article {
+    pointer-events: none;
+  }
+  .hall {
+    height: 100%;
+  }
+  #hall:not([data-lit]) .hall,
+  #hall[data-book-static] .chapterIntro {
+    visibility: hidden;
   }
 }
 .journey ol {
@@ -734,31 +731,19 @@ footer .heading img {
   display: grid;
   grid-auto-rows: 1fr;
 }
-.sheet:after {
-  inset: 22% 20%;
-  background: repeating-linear-gradient(#5a3315a6 0 1px, transparent 1.6px 6%);
-  mask-image: linear-gradient(90deg, black, #000a);
-}
-.book:before {
-  content: "";
-  position: absolute;
-  inset: -35%;
-  background: radial-gradient(closest-side, #ffe6a559, transparent);
-  transform: translateZ(-45px);
-}
 .hall {
   overflow: clip;
 }
 .grounds {
   overflow: clip;
 }
-@media (max-height: 500px), (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   #hall {
     margin-top: 0;
     pointer-events: auto;
   }
-  #hall:not([data-reading]) article {
-    pointer-events: auto;
+  .hallContent {
+    padding-block: 0;
   }
   #about {
     top: 0;
@@ -776,17 +761,14 @@ footer .heading img {
   }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  .hall {
+  .hallContent {
     display: flex;
     flex-direction: column;
-    gap: 50px;
-    padding-inline: 8%;
-  }
-  .book {
-    width: 22svh;
+    gap: 16px;
+    padding: 64px 8% 2svh;
   }
   .bookSpace {
-    width: 100%;
+    width: min(100%, 90svh);
     margin-bottom: 0;
   }
   .grounds {

@@ -1,3 +1,4 @@
+import { heroScene } from "./journey";
 import { sequence } from "@/rendering/sequence";
 import frames from "@/rendering/frames.json";
 import { range } from "@/utilities/math";
@@ -80,21 +81,40 @@ export function mountHero(root: HTMLElement) {
     ),
   ).then(part);
   let player: ReturnType<typeof sequence> | undefined;
-  const clock = { progress: 0 };
+  let progressRatio = 0;
   const page = document.documentElement.style;
   // The sticky stage supplies pinning. Every reveal shares this one playhead.
   function render() {
-    const p = clock.progress;
+    const scene = heroScene(progressRatio);
+    const p = reduced.matches ? 1 : scene.reveal;
     const intro = range(p, 0.35, 0.75);
-    const details = range(p, 0.75, 1);
+    const title = reduced.matches ? 1 : intro * scene.title;
+    const details = reduced.matches ? 1 : range(p, 0.75, 1) * scene.details;
+    const pan = reduced.matches ? 0 : scene.pan;
+    const landscape = reduced.matches ? 1 : scene.landscape;
+    const caption = reduced.matches ? 0 : scene.caption;
     const cue = 1 - range(p, 0, 0.09);
     player?.seek(p);
     // Finish blending the aligned composite before moving its opaque foreground.
-    const depth = reduced.matches ? 1 : range(p, 0.92, 1);
+    const depth = reduced.matches
+      ? 1
+      : range(p, 0.92, 1) * (1 - range(scene.pan, 0, 0.35));
     const blend = layered ? (reduced.matches ? 1 : range(p, 0.9, 0.92)) : 0;
     page.setProperty("--nav", String(intro));
     page.setProperty("--nav-visible", intro > 0 ? "visible" : "hidden");
-    root.style.setProperty("--intro", String(intro));
+    root.style.setProperty("--intro", String(title));
+    root.style.setProperty("--rise", String(1 - range(p, 0.75, 1)));
+    root.style.setProperty(
+      "--rim",
+      reduced.matches ? "0" : String(1 - scene.details),
+    );
+    root.style.setProperty("--title-visible", title > 0 ? "visible" : "hidden");
+    root.style.setProperty("--descent", String(pan));
+    root.style.setProperty("--valley", String(range(pan, 0.35, 0.72)));
+    root.style.setProperty("--landscape", String(landscape));
+    root.style.setProperty("--beyond", String(caption));
+    root.toggleAttribute("data-beyond", caption > 0);
+    stage.style.visibility = landscape > 0 ? "visible" : "hidden";
     root.style.setProperty("--details", String(details));
     root.style.setProperty(
       "--details-visible",
@@ -107,21 +127,23 @@ export function mountHero(root: HTMLElement) {
     root.style.setProperty("--castle", -depth * 6 + "%");
     root.style.setProperty("--scale", String(1 + 0.02 * depth));
   }
-  const timeline = gsap.timeline({
-    scrollTrigger: {
-      trigger: root,
-      start: "top top",
-      end: () => "+=" + (root.offsetHeight - stage.offsetHeight),
-      scrub: true,
-      invalidateOnRefresh: true,
-      onRefresh: () => player?.resize(),
+  // Native sticky positioning supplies the pin. Read progress directly so
+  // a jump or refresh sets all outgoing layers before the next paint.
+  function sync(trigger: ScrollTrigger) {
+    progressRatio = trigger.progress;
+    render();
+  }
+  const timeline = ScrollTrigger.create({
+    trigger: root,
+    start: "top top",
+    end: () => "+=" + (root.offsetHeight - stage.offsetHeight),
+    onUpdate: sync,
+    onRefresh: (trigger) => {
+      player?.resize();
+      sync(trigger);
     },
   });
-  // The reveal keeps its internal timing. The last quarter adds no writes
-  // to the scene, so the finished CTAs stay usable in either direction.
-  timeline
-    .to(clock, { progress: 1, duration: 0.75, ease: "none", onUpdate: render })
-    .to({}, { duration: 0.25 });
+  sync(timeline);
   let generation = 0;
   function setup() {
     const current = ++generation;
@@ -155,7 +177,8 @@ export function mountHero(root: HTMLElement) {
     });
     phone.removeEventListener("change", setup);
     reduced.removeEventListener("change", setup);
-    timeline.scrollTrigger?.kill();
+    root.removeAttribute("data-beyond");
+    stage.style.removeProperty("visibility");
     timeline.kill();
     page.removeProperty("--nav");
     page.removeProperty("--nav-visible");

@@ -354,6 +354,10 @@ header,
 header {
   transform: translate3d(0, calc((var(--nav, 0) - 1) * (100% + 3svh)), 0);
 }
+/* A modal mobile menu owns its registration action while open. */
+body:has(#menu[open]) #home .gold {
+  visibility: hidden;
+}
 header .gold {
   opacity: var(--hall-entry, 0);
   visibility: var(--hall-cta, hidden);
