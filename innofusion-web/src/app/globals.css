@@ -19,6 +19,7 @@
   --white: #ece5f4;
   --line: #c6a9f021;
   color-scheme: dark;
+  scrollbar-gutter: stable;
   background: var(--ink);
   scroll-behavior: smooth;
 }
@@ -67,6 +68,14 @@ button {
 img {
   max-width: 100%;
 }
+.wordmark img:not([hidden]) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.wordmark img:not([hidden]) + span {
+  display: none;
+}
 a:hover,
 button:hover,
 em {
@@ -79,7 +88,7 @@ em {
 }
 .skip {
   position: fixed;
-  z-index: 101;
+  z-index: 10001;
   background: var(--ink);
   padding: 14px;
   top: -110px;
@@ -88,6 +97,9 @@ em {
   top: 10px;
 }
 header {
+  opacity: var(--nav, 0);
+  visibility: hidden;
+  transform: translateY(calc((var(--nav, 0) - 1) * 28px));
   pointer-events: none;
   position: fixed;
   z-index: 20;
@@ -250,8 +262,7 @@ small,
   margin: auto;
   position: relative;
 }
-.chapter + .chapter:before,
-footer:before {
+.chapter + .chapter:before {
   content: "✧";
   text-align: center;
   position: absolute;
@@ -346,14 +357,6 @@ body:has(#home[data-loaded="false"]) {
   overflow: hidden;
 }
 
-header,
-.skip {
-  opacity: var(--nav, 0);
-  visibility: var(--nav-visible, hidden);
-}
-header {
-  transform: translate3d(0, calc((var(--nav, 0) - 1) * (100% + 3svh)), 0);
-}
 /* A modal mobile menu owns its registration action while open. */
 body:has(#menu[open]) #home .gold {
   visibility: hidden;
@@ -366,4 +369,90 @@ header .gold {
   header {
     transform: none;
   }
+}
+
+header nav a,
+.choices button,
+.treasure button,
+.explore,
+.mapLinks a {
+  scroll-margin-top: max(96px, 12svh);
+}
+#menu::backdrop {
+  background: linear-gradient(160deg, #08081799, #100b21a8);
+  backdrop-filter: blur(16px) saturate(0.78);
+}
+#menu {
+  max-height: min(90dvh, 750px);
+  background: linear-gradient(145deg, #211c30f2, #0d0b19ed);
+  color: var(--white);
+}
+#menu article {
+  animation: none;
+}
+#menu nav a {
+  border-radius: 6px;
+  padding-inline: 14px;
+}
+#menu a[aria-current] {
+  background: linear-gradient(90deg, #ffcf7320, transparent);
+}
+#menu .button {
+  width: 100%;
+  margin-top: 18px;
+}
+#menu:not([open]) {
+  opacity: 0;
+  transform: translateY(-12px) scale(0.98);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #menu,
+  #menu::backdrop {
+    transition:
+      opacity 0.23s,
+      transform 0.26s ease-out,
+      display 0.26s allow-discrete,
+      overlay 0.26s allow-discrete;
+  }
+  #menu:not([open])::backdrop {
+    opacity: 0;
+  }
+  @starting-style {
+    #menu[open] {
+      opacity: 0;
+      transform: translateY(-12px) scale(0.98);
+    }
+    #menu[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+body:has(#menu[open]) header .gold {
+  visibility: hidden;
+}
+.button,
+.explore,
+.mapLinks a {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.button::after,
+.explore::after,
+.mapLinks a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 30%,
+    #fff3d445,
+    transparent 70%
+  );
+  transform: translateX(-105%);
+  transition: transform 0.6s ease;
+}
+:is(.button, .explore, .mapLinks a):is(:hover, :focus-visible)::after {
+  transform: translateX(105%);
 }

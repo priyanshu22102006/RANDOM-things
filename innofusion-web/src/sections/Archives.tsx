@@ -1,22 +1,26 @@
 "use client";
 import { useState } from "react";
-import { Title, Logo } from "@/components/Common";
-import { event } from "@/config/event";
+import { Title, Logo, Wordmark } from "@/components/Common";
+import { branding, event } from "@/config/event";
+import { Familiar } from "./Familiar";
 import { questions } from "@/content/copy";
 export function FAQ() {
   const [selected, set] = useState(-1);
   return (
     <section id="faq" className="chapter">
-      <Title
-        name="faq"
-        label="06 / The wizard’s knowledge"
-        intro="Every great adventure begins with a question. Discover everything you need to know before your magical journey begins."
-      />
-      <div className="knowledge">
+      <div className="stacks" aria-hidden="true" />
+      <Title name="faq" label="06 / The wizard’s knowledge" />
+      <div className="knowledge" data-active={selected >= 0}>
         <div className="reveal">
           <img src="/assets/art/spellbook.webp" alt="" loading="lazy" />
-          <small>The ancient archives</small>
-          <p>Seek knowledge, and the answers shall reveal themselves.</p>
+          <Familiar kind="owl" placement="library" />
+          <img
+            key={selected}
+            className="feather"
+            src="/assets/art/quill.webp"
+            alt=""
+            loading="lazy"
+          />
         </div>
         <div>
           {questions.map(([q, a], i) => (
@@ -28,7 +32,7 @@ export function FAQ() {
                   onClick={() => set(selected === i ? -1 : i)}
                 >
                   {q}
-                  <span>{selected === i ? "−" : "+"}</span>
+                  <span aria-hidden="true">{selected === i ? "−" : "+"}</span>
                 </button>
               </h3>
               <div aria-hidden={i !== selected} id={"answer" + i}>
@@ -48,9 +52,11 @@ function Links({
   links: Record<string, string>;
   icons?: boolean;
 }) {
+  const visible = Object.entries(links).filter(([, url]) => url || !icons);
+  if (!visible.length) return <p>Official channels to be announced.</p>;
   return (
     <ul>
-      {Object.entries(links).map(([label, url]) => {
+      {visible.map(([label, url]) => {
         const children = (
           <>
             {icons && (
@@ -76,6 +82,9 @@ function Links({
 export function Archives() {
   return (
     <footer>
+      <div className="skyline" aria-hidden="true">
+        <div className="vaultDust" />
+      </div>
       <div className="chapter">
         <img
           className="quill"
@@ -85,7 +94,10 @@ export function Archives() {
           src="/assets/art/quill.webp"
           alt=""
         />
-        <h3>InnoFusion 4.0</h3>
+        <Familiar kind="fox" placement="archive" />
+        <h3 className="wordmark">
+          <Wordmark />
+        </h3>
         <Title name="archives" />
         <div className="columns">
           <div>
@@ -95,14 +107,15 @@ export function Archives() {
             <p>Institute of Engineering &amp; Management, Kolkata</p>
             <div id="sponsors">
               <h4>Sponsors</h4>
-              <Logo name="sponsor" />
+              {branding.sponsor ? (
+                <Logo name="sponsor" />
+              ) : (
+                <p>Sponsors to be announced.</p>
+              )}
             </div>
           </div>
           <div id="team">
-            <h4>
-              The Keepers
-              <br /> of Knowledge
-            </h4>
+            <h4>Team contacts</h4>
             {event.contacts.length ? (
               event.contacts.map((c) => (
                 <p key={c.href}>
@@ -114,17 +127,11 @@ export function Archives() {
             )}
           </div>
           <div>
-            <h4>
-              Find us in the
-              <br /> magical world
-            </h4>
+            <h4>Follow InnoFusion</h4>
             <Links links={event.social} icons />
           </div>
           <div>
-            <h4>
-              Previous
-              <br /> chapters
-            </h4>
+            <h4>Previous editions</h4>
             <Links links={event.editions} />
             <a className="up" href="#home">
               Back to top ↑

@@ -7,21 +7,21 @@
   position: sticky;
   top: 0;
 }
-#home,
 #hall {
-  --step: max(5.5px, 1svh);
+  --step: max(1.85px, 0.3svh);
 }
 @media (max-width: 1100px), (orientation: portrait) {
-  #home,
   #hall {
-    --step: max(5.2px, 0.92svh);
+    --step: max(1.6px, 0.28svh);
   }
 }
 @media (max-width: 600px), (max-height: 500px) {
-  #home,
   #hall {
-    --step: max(4.8px, 0.84svh);
+    --step: max(1.45px, 0.255svh);
   }
+}
+#home {
+  --step: max(3.6px, 0.82svh);
 }
 [data-caption] {
   position: absolute;
@@ -70,8 +70,9 @@
     font-size: clamp(34px, 10vw, 64px);
   }
 }
-.hall {
-  opacity: var(--lit, 1);
+.hall,
+[data-interior] {
+  background-color: var(--ink);
   background:
     linear-gradient(0deg, var(--ink), transparent 21%),
     linear-gradient(90deg, #08071033, #08071096 38%, #080710f2 61%),
@@ -83,8 +84,6 @@
   align-items: center;
   min-height: 100svh;
   padding: 7svh 7% 0 0;
-  /* Travel only by the actual overflow, including after a font or size change. */
-  transform: translateY(calc(min(0px, 100svh - 100%) * var(--pan, 0)));
 }
 .hall article {
   max-width: 780px;
@@ -95,24 +94,17 @@
 .hall article > p:first-of-type {
   opacity: var(--first, 1);
 }
-.hall article > p + p,
-.hall .button {
+.hall article > p + p {
   opacity: var(--second, 1);
 }
 #hall[data-book-static] article > * {
   opacity: 1;
 }
-@media (min-width: 741px) and (aspect-ratio > 4/5) and (min-height: 501px) {
-  .hall article {
-    /* Clear the fixed header when the longer article fills the available height. */
-    margin-top: max(0px, 76px - 4svh);
-    margin-bottom: 2svh;
-  }
-}
+
 .hall article > p {
-  font-size: clamp(15px, 1.18vw, 19px);
-  line-height: 1.85;
-  margin-bottom: 34px;
+  font-size: clamp(15px, 1.1vw, 19px);
+  line-height: 1.55;
+  margin-bottom: clamp(16px, 2.5svh, 28px);
 }
 .hall .heading {
   margin: 0 0 24px;
@@ -128,6 +120,18 @@
   filter: drop-shadow(0 30px 25px #02010bc9);
 }
 .bookSpace img {
+  /* The existing transparent book sequence includes a separate source mark
+     at x=1135–1191, y=576–623 in 1280×720. This notch also covers the poster. */
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 77%,
+    87% 77%,
+    87% 90%,
+    100% 90%,
+    100% 100%,
+    0 100%
+  );
   position: absolute;
   inset: 0;
   width: 100%;
@@ -136,13 +140,9 @@
 .bookFrames:not(:empty) + img {
   visibility: hidden;
 }
-#tracks,
-#timeline,
-#prizes,
-#grounds,
-#faq {
+#grounds {
   background: radial-gradient(
-    ellipse 56% 340px at 50% 220px,
+    ellipse 56% 340px at 50% 340px,
     #27184945,
     transparent
   );
@@ -156,25 +156,6 @@
   display: flex;
   flex-direction: column;
   align-items: start;
-}
-.track > img,
-.treasure img,
-.journey img {
-  mix-blend-mode: screen;
-  mask-image: radial-gradient(ellipse closest-side, #000 68%, transparent 113%);
-}
-.track > img {
-  width: 100%;
-  height: auto;
-  margin-bottom: 20px;
-  transition:
-    transform 0.6s,
-    filter 0.6s;
-}
-.track:hover > img,
-.track:focus-within > img {
-  transform: translateY(-9px) scale(1.035);
-  filter: brightness(1.2);
 }
 .track h3,
 .journey h3 {
@@ -225,7 +206,7 @@
 .journey li {
   display: flex;
   justify-content: space-between;
-  min-height: clamp(290px, 29vw, 410px);
+  min-height: clamp(222px, 21vw, 310px);
   opacity: var(--shown, 1);
   align-items: center;
   position: relative;
@@ -281,39 +262,8 @@
 .treasure button {
   width: 100%;
 }
-.chest {
-  display: block;
-  position: relative;
-  aspect-ratio: 1;
-  transition: transform 0.45s;
-}
-.chest img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  transition:
-    opacity 0.45s,
-    filter 0.5s;
-  object-fit: contain;
-}
-.chest img + img,
-.treasure [aria-expanded="true"] img:first-child {
-  opacity: 0;
-}
-.treasure [aria-expanded="true"] img + img {
-  opacity: 1;
-  animation: light 0.7s ease-out;
-}
-@keyframes light {
-  35% {
-    filter: brightness(2.4);
-  }
-}
-.treasure button:hover .chest {
-  transform: translateY(-8px);
-}
 .treasure small {
-  margin: 12px 0;
+  margin: 6px 0 9px;
 }
 .treasure button > span:last-child {
   color: #b9aecb;
@@ -321,7 +271,8 @@
 }
 .treasure h3 {
   color: var(--gold);
-  margin-top: 18px;
+  margin-top: 10px;
+  font-size: clamp(22px, 1.8vw, 32px);
 }
 .grounds {
   display: flex;
@@ -343,11 +294,11 @@
   font-size: 14px;
 }
 .scroll {
-  width: min(112svh, 136svh - 216px, 97%, 1480px);
+  width: min(96svh, 126svh - 360px, 94%, 1250px);
   flex: none;
   margin-bottom: 1.8svh;
   position: relative;
-  aspect-ratio: 1.86;
+  aspect-ratio: 1564 / 1006;
   filter: drop-shadow(0 14px 14px #0009);
 }
 .paper {
@@ -362,23 +313,94 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+}
+/* The light follows the rolled edges, leaving the printed border intact. */
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: 0 var(--edge, 0%);
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #40160473,
+    #ffdda84d 4%,
+    transparent 10% 90%,
+    #ffdda84d 96%,
+    #40160473
+  );
+  mix-blend-mode: multiply;
 }
 .rod {
   position: absolute;
   pointer-events: none;
   top: -2%;
   height: 104%;
-  width: 16%;
-  object-fit: contain;
+  width: 3.6%;
+  border-radius: 12% / 1%;
+  background:
+    linear-gradient(
+      90deg,
+      #341402,
+      #91602d 9%,
+      #ffe6aa 29%,
+      #edbc75 44%,
+      #c68c41 75%,
+      #582708 98%
+    ),
+    url(/assets/art/leather.webp) 15% center / auto 135%;
+  background-blend-mode: hard-light;
+  box-shadow: 0 3px 7px #19080799;
+}
+.rod::before,
+.rod::after {
+  content: "";
+  position: absolute;
+  left: -17%;
+  width: 134%;
+  height: 6%;
+  border-radius: 35% 35% 15% 15%;
+  background:
+    linear-gradient(
+      transparent 20%,
+      #371c0c 23%,
+      #ffe6a369 29%,
+      transparent 40% 68%,
+      #451b07 72%,
+      #fff3ad99 80%,
+      #401e09 97%
+    ),
+    linear-gradient(
+      90deg,
+      #431904,
+      #bb7c32 16%,
+      #ffebad 38%,
+      #ae651f 70%,
+      #391604 91%,
+      #c9923b
+    );
+  box-shadow: 0 1px 3px #321209aa;
+}
+.rod::before {
+  top: -2%;
+}
+.rod::after {
+  bottom: -2%;
+  transform: scaleY(-1);
 }
 .rod0 {
-  left: calc(var(--edge, 0%) * 0.83 + 0.5%);
+  left: calc(var(--edge, 0%) - 3.2%);
 }
 .rod1 {
-  right: calc(var(--edge, 0%) * 0.83 + 0.5%);
+  right: calc(var(--edge, 0%) - 3.2%);
   transform: scaleX(-1);
 }
+.mapLinks {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 28px);
+}
+
 .paper .hit {
   display: none;
   cursor: pointer;
@@ -456,9 +478,7 @@
 }
 footer {
   position: relative;
-  background:
-    linear-gradient(var(--ink), #100c1a99 62%, var(--ink)),
-    url(/assets/art/footer.webp) center bottom/cover;
+  background: var(--ink);
 }
 footer .chapter {
   padding-bottom: 35px;
@@ -533,7 +553,8 @@ footer .heading img {
     justify-content: center;
     padding: max(65px, 8svh) 7% 1.5svh;
   }
-  .hall {
+  .hall,
+  [data-interior] {
     background-position: 25% min(0px, 50%);
     background-repeat: no-repeat;
     background-image:
@@ -564,21 +585,12 @@ footer .heading img {
     padding-inline: 4%;
   }
   .scroll {
-    width: min(100%, 72svh, 96svh - 240px);
-    aspect-ratio: 1.22;
+    width: min(92%, 86svh, 116svh - 280px);
     margin: 3svh 0;
   }
-  .paper {
-    inset-inline: 4%;
-  }
-  .rod {
-    width: 14%;
-  }
-  .rod0 {
-    left: calc(var(--edge, 0%) * 0.92 - 3%);
-  }
-  .rod1 {
-    right: calc(var(--edge, 0%) * 0.92 - 3%);
+  .mapLinks .directions {
+    font-size: clamp(11px, 3.1vw, 14px);
+    padding-inline: 2px;
   }
   .journey .guide,
   .journey li:before {
@@ -651,14 +663,6 @@ footer .heading img {
   }
 }
 @media (max-height: 700px) {
-  .hall .button {
-    display: none;
-  }
-  .hall article > p {
-    font-size: 13px;
-    line-height: 1.45;
-    margin-bottom: 7px;
-  }
   .hall .heading img {
     width: 40svh;
   }
@@ -666,7 +670,7 @@ footer .heading img {
     width: min(52svh, 90%);
   }
   .scroll {
-    width: min(64svh, 100%, 96svh - 240px);
+    width: min(84svh, 92%, 120svh - 295px);
   }
 }
 @media (max-height: 500px), (prefers-reduced-motion: reduce) {
@@ -686,7 +690,7 @@ footer .heading img {
     display: block;
   }
   .scroll {
-    width: min(100%, 112svh, 1480px);
+    width: min(92%, 1250px);
   }
 }
 #about {
@@ -696,7 +700,7 @@ footer .heading img {
 }
 #hall {
   margin-top: -100svh;
-  /* The previous sticky stage has already reached solid ink here. */
+  /* The hero ends on this same Hall backdrop. */
   pointer-events: none;
 }
 #hall article {
@@ -710,9 +714,6 @@ footer .heading img {
     height: 100svh;
     position: sticky;
     padding-block: 0;
-  }
-  #hall:not([data-reading], [data-book-static]) .button {
-    visibility: hidden;
   }
   #hall:not([data-reading], [data-book-static]) article {
     pointer-events: none;
@@ -744,6 +745,7 @@ footer .heading img {
   }
   .hallContent {
     padding-block: 0;
+    min-height: 0;
   }
   #about {
     top: 0;
@@ -757,7 +759,7 @@ footer .heading img {
     width: 46svh;
   }
   .scroll {
-    width: min(99svh, 97%);
+    width: min(95svh, 93%, 126svh - 360px);
   }
 }
 @media (max-height: 500px) and (orientation: landscape) {
@@ -772,22 +774,40 @@ footer .heading img {
     margin-bottom: 0;
   }
   .grounds {
-    padding-top: 84px;
+    display: grid;
+    grid-template-columns: 42% 54%;
+    align-content: center;
+    justify-items: center;
+    column-gap: 4%;
+    padding: 60px 4% 12px;
+  }
+  .grounds .heading {
+    align-self: end;
+  }
+  .grounds .heading img {
+    width: min(54svh, 100%);
+  }
+  .grounds .scroll {
+    grid-area: 1 / 2 / 4 / 3;
+    width: min(94%, 140svh - 116px);
+    margin: 0;
+  }
+  .mapLinks {
+    flex-wrap: wrap;
+    gap: 0 10px;
+  }
+  .mapLinks .directions {
+    font-size: 12px;
+    padding: 3px;
+  }
+  .grounds > small {
+    align-self: start;
+    text-align: center;
   }
 }
 @media (min-width: 741px) and (min-height: 761px) and (aspect-ratio > 4/5) and (prefers-reduced-motion: no-preference) {
   .grounds {
     padding-block: max(10svh, 3svh + 75px) 1svh;
-  }
-}
-@media (min-width: 741px) and (aspect-ratio > 4/5) {
-  .paper {
-    inset: 0 8.5%;
-  }
-  .paper img {
-    width: 120.48%;
-    max-width: none;
-    left: -10.24%;
   }
 }
 @media (prefers-reduced-motion: reduce), (max-height: 500px) {
@@ -823,4 +843,44 @@ footer .heading img {
   .journey li:nth-child(even):before {
     left: 55%;
   }
+}
+
+.hall {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--ink);
+}
+.hall::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #0d081633, #0c091787),
+    linear-gradient(transparent 44%, var(--ink));
+  opacity: var(--hall-exit, 0);
+}
+.bookSpace {
+  opacity: var(--book-light, 1);
+}
+.nextChapter {
+  text-shadow: 0 2px 16px #000;
+}
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .nextChapter,
+  .chapterIntro {
+    top: 54%;
+    text-align: center;
+  }
+}
+/* The fallback spread replaces a missing frame without obscuring the exit. */
+#hall[data-book-static] .bookSpace {
+  opacity: 1;
+}
+#hall[data-book-static][data-next] .hallContent {
+  visibility: hidden;
+}
+.hall,
+[data-interior] {
+  background-color: #191229;
 }

@@ -1,5 +1,7 @@
 # Hero asset enhancement
 
+This report records the original 1080p workflow and frame mapping. Use the [current 8K rebuild instructions](../README.md#rebuild-the-landscape) for playback assets. Restoring the older frames would bring back the corner mark.
+
 ## Source and timing
 
 I used the supplied `Animating_magical_landscape_tran…_5f0ee720_1080p.mp4`. I found no separate file named `16540.mp4`. The supplied file matches the requested metadata and scene. Its SHA-256 is `a9f3bd637d9e9f5d5f5a076706b75eddafcf59c5f44b6ff74a94c49365b3b2bc`.

@@ -67,9 +67,8 @@ def matte(i):
     mask = silhouette(image, i)
     alpha = cv.GaussianBlur(cv.erode(mask, disk(5)), (7, 7), 1.15)
     # Recover straight colour from the premultiplied light on black. Retain
-    # soft edges, gold dust and the separate source mark at its native position.
+    # soft edges and gold dust inside the book animation.
     light = np.zeros_like(alpha)
-    light[555:645, 1115:1205] = 255
     if 119 <= i <= 230:
         light[:380, 215:1000] = 255
     region = cv.bitwise_or(light, cv.dilate(mask, disk(9)))

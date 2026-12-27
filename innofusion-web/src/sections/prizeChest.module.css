@@ -1,0 +1,95 @@
+@property --lid-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.box {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  --lift: sin(var(--lid-angle));
+  --reach: cos(var(--lid-angle));
+  --rise: calc(-180 * var(--lift));
+  --tilt: calc(var(--depth) * var(--lift) / 360);
+  --height: calc(1 - 0.84 * var(--lift));
+  transition: --lid-angle 0.68s cubic-bezier(0.46, 0.04, 0.55, 1);
+}
+button[aria-expanded="true"] .box {
+  --lid-angle: 73deg;
+}
+
+/* Project the same arc onto the end cap, barrel and inside of the lid.
+   The front edge moves while the rear corner stays at the hinge. */
+.side,
+.inside {
+  transform-origin: var(--hinge) var(--seam);
+}
+.side {
+  transform: matrix(
+    var(--reach),
+    calc(var(--rise) / var(--depth)),
+    var(--tilt),
+    var(--height),
+    0,
+    0
+  );
+}
+.lid {
+  /* The outside rolls out of sight behind the rim. */
+  --height: max(0, 1 - 1.35 * var(--lift));
+  --tilt: 0;
+  transform-origin: var(--front) var(--seam);
+  transform: matrix(
+    1,
+    0,
+    var(--tilt),
+    var(--height),
+    calc(var(--depth) * (var(--reach) - 1)),
+    var(--rise)
+  );
+}
+.inside {
+  transform: matrix(
+    1,
+    0,
+    calc(-1 * var(--depth) * var(--reach) / 180),
+    var(--lift),
+    0,
+    0
+  );
+}
+.light {
+  opacity: calc(var(--lift) * var(--lift));
+  mix-blend-mode: screen;
+}
+button[aria-expanded="true"] .light circle {
+  animation: ember 2.6s ease-in-out infinite;
+}
+@keyframes ember {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-98px);
+  }
+}
+.lock {
+  opacity: 0.29;
+  mix-blend-mode: screen;
+  transition: opacity 0.18s;
+}
+button:is(:hover, :focus-visible) .lock {
+  opacity: 0.55;
+}
+button[aria-expanded="true"] .lock {
+  opacity: 1;
+}
+button[aria-expanded="true"] .box {
+  transition: --lid-angle 0.88s cubic-bezier(0.36, 0.03, 0.19, 1) 0.06s;
+}

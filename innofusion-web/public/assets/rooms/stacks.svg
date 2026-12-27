@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 800">
+  <defs>
+    <linearGradient id="stone">
+      <stop stop-color="#161422"/><stop offset=".24" stop-color="#78647a"/><stop offset=".32" stop-color="#48364b"/><stop offset=".62" stop-color="#221e34"/><stop offset="1" stop-color="#100f20"/>
+    </linearGradient>
+    <linearGradient id="oak" x2="0" y2="1">
+      <stop stop-color="#ca9461"/><stop offset=".25" stop-color="#844630"/><stop offset=".48" stop-color="#482b2e"/><stop offset="1" stop-color="#110c1e"/>
+    </linearGradient>
+    <linearGradient id="fall" x2="0" y2="1">
+      <stop stop-color="#070514"/><stop offset=".5" stop-color="#070412" stop-opacity=".38"/><stop offset=".93" stop-color="#120815" stop-opacity=".1"/><stop offset="1" stop-color="#e39357" stop-opacity=".26"/>
+    </linearGradient>
+    <radialGradient id="lamp">
+      <stop stop-color="#ffe7ab"/><stop offset=".09" stop-color="#ffad47" stop-opacity=".8"/><stop offset=".37" stop-color="#df7438" stop-opacity=".28"/><stop offset="1" stop-color="#da7239" stop-opacity="0"/>
+    </radialGradient>
+    <g id="books">
+      <path fill="#70403e" d="M0 12h15v60H0zM60 4h13v68H60zM92 18h10v54H92z"/>
+      <path fill="#4a5262" d="M16 7h11v65H16zM74 15h15v57H74zM104 9h13v63h-13z"/>
+      <path fill="#99623c" d="M29 18h7v54h-7zM39 9h18v63H39zM118 16h6v56h-6z"/>
+      <path fill="none" stroke="#dbb771" stroke-width="2" d="M0 21h15m1 4h11m13-8h16m4-4h13m2 9h13m17-5h12M0 64h15m1-2h11m13 1h16m4 2h13m2-4h14m16 3h12M45 21h6v23h-6z"/>
+      <path fill="url(#fall)" d="M0 0h124v72H0z"/>
+    </g>
+    <pattern id="case" width="280" height="182" patternUnits="userSpaceOnUse">
+      <use href="#books" y="10"/><use href="#books" x="135" y="7" transform="skewX(6)"/>
+      <use href="#books" x="-20" y="101"/><use href="#books" x="108" y="101"/><use href="#books" x="244" y="101"/>
+      <path fill="url(#oak)" d="M0 81h280v10H0z"/><path fill="url(#oak)" d="M0 172h280v10H0z"/>
+    </pattern>
+    <g id="bay">
+      <path d="M15 800V220Q15 112 150 46Q285 112 285 220V800" fill="url(#case)" stroke="#070615" stroke-width="24"/>
+      <path d="M8 800V220Q8 110 150 36Q292 110 292 220V800" fill="none" stroke="#92714f" stroke-width="5"/>
+      <path d="M53 800V217Q53 140 150 84Q247 140 247 217V800M150 84V800" fill="none" stroke="#100c1c" stroke-width="10"/>
+      <path d="M0 220H300M0 225H300" stroke="#b6926d" stroke-width="2"/>
+      <path d="M-14 220H22V790H-14Z" fill="url(#stone)"/>
+      <path d="M-28 202H38L23 232H-13Z" fill="url(#oak)"/>
+    </g>
+  </defs>
+  <use href="#bay" transform="translate(270 180) scale(.7)"/>
+  <use href="#bay" transform="translate(27 -45) skewY(8)"/>
+  <circle cx="268" cy="440" r="155" fill="url(#lamp)"/>
+  <path fill="#f2be81" d="M264 446h8v46h-8z"/><path d="M268 443Q258 437 270 419Q275 439 268 443" fill="#fffad5"/>
+  <path d="M244 488H292L268 506Z" fill="url(#oak)"/>
+</svg>

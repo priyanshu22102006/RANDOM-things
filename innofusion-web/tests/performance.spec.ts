@@ -26,6 +26,19 @@ test("local rendering measurements", async ({ page }) => {
     const js = resources
       .filter((e) => e.name.includes(".js"))
       .reduce((sum, e) => sum + e.transferSize, 0);
+    const heroResources = resources.filter((e) =>
+      e.name.includes("/hero/arrival/"),
+    );
+    const heroTransfer = heroResources.reduce(
+      (total, e) => total + e.transferSize,
+      0,
+    );
+    const imageBytes = [
+      ...document.querySelectorAll<HTMLImageElement>(
+        "[data-poster], [data-layer] img",
+      ),
+    ].reduce((n, img) => n + 4 * img.naturalWidth * img.naturalHeight, 0);
+    const packRequested = resources.some((e) => e.name.endsWith("scroll.bin"));
     const samples = new Set<string>();
     const start = performance.now();
     const frames = await new Promise<number>((resolve) => {
@@ -38,7 +51,11 @@ test("local rendering measurements", async ({ page }) => {
             fraction,
           behavior: "instant",
         });
-        samples.add(document.querySelector("canvas")!.dataset.frame || "");
+        samples.add(
+          document
+            .querySelector<HTMLElement>("#home")!
+            .style.getPropertyValue("--compose"),
+        );
         frames++;
         if (fraction < 1) requestAnimationFrame(tick);
         else resolve(frames);
@@ -46,6 +63,9 @@ test("local rendering measurements", async ({ page }) => {
       requestAnimationFrame(tick);
     });
     return {
+      heroTransfer,
+      imageBytes,
+      packRequested,
       initialBytes,
       js,
       frames,
@@ -55,5 +75,7 @@ test("local rendering measurements", async ({ page }) => {
     };
   });
   console.log("Local Chrome", JSON.stringify(result));
+  expect(result.packRequested).toBe(false);
+  expect(result.imageBytes).toBeLessThanOrEqual(4 * 4 * 3840 * 2160);
   expect(result.distinct).toBeGreaterThan(1);
 });

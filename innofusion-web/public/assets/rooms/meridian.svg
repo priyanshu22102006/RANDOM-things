@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-500 -500 1000 1000" fill="none" stroke="#d2ae78">
+  <defs>
+    <g id="mark">
+      <path d="M0 -448V-430M0 -422V-416M-4 -395L0 -403L4 -395L0 -387Z"/>
+      <path d="M-100 -370Q0 -460 100 -370" opacity=".55"/>
+    </g>
+    <g id="quarter">
+      <use href="#mark"/><use href="#mark" transform="rotate(15)"/><use href="#mark" transform="rotate(30)"/>
+      <use href="#mark" transform="rotate(45)"/><use href="#mark" transform="rotate(60)"/><use href="#mark" transform="rotate(75)"/>
+      <path d="M0 -355L74 -309L144 -318L165 -270L244 -248L301 -172L302 -80L340 0" stroke="#cabaff"/>
+      <g fill="#fff3cf"><circle cy="-355" r="4"/><circle cx="74" cy="-309" r="2"/><circle cx="144" cy="-318" r="6"/><circle cx="165" cy="-270" r="2"/><circle cx="244" cy="-248" r="4"/><circle cx="301" cy="-172" r="2"/><circle cx="302" cy="-80" r="4"/></g>
+    </g>
+  </defs>
+  <circle r="450"/><circle r="445"/><circle r="439" stroke-width="7" stroke-dasharray="1 6.66"/>
+  <circle r="416"/><circle r="375"/><circle r="366" stroke-dasharray="2 7"/>
+  <circle r="302"/><circle r="280" stroke-dasharray="12 4 2 4"/>
+  <use href="#quarter"/><use href="#quarter" transform="rotate(90)"/><use href="#quarter" transform="rotate(180)"/><use href="#quarter" transform="rotate(270)"/>
+  <path d="M0 -375L325 188H-325ZM0 375L325 -188H-325Z" opacity=".54"/>
+  <ellipse rx="384" ry="140" transform="rotate(36)"/><ellipse rx="384" ry="140" transform="rotate(-36)"/>
+  <circle r="188"/><circle r="182" stroke-width="4" stroke-dasharray="2 10"/>
+</svg>

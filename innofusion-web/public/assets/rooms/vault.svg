@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800">
+  <defs>
+    <linearGradient id="stone"><stop stop-color="#100d16"/><stop offset=".45" stop-color="#53404a"/><stop offset=".93" stop-color="#291f28"/><stop offset="1" stop-color="#906043"/></linearGradient>
+    <linearGradient id="brass" x2="0" y2="1"><stop stop-color="#f5c275"/><stop offset=".13" stop-color="#af7042"/><stop offset="1" stop-color="#33202a"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#ffcc80"/><stop offset=".15" stop-color="#fba042" stop-opacity=".52"/><stop offset="1" stop-color="#d56929" stop-opacity="0"/></radialGradient>
+    <pattern id="brick" width="170" height="100" patternUnits="userSpaceOnUse">
+      <path d="M0 0H170V100H0ZM0 50H170M85 50V100" fill="#211923" stroke="#0f0b16" stroke-width="4"/>
+      <path d="M1 2H169M1 53H169" stroke="#413038"/>
+    </pattern>
+    <g id="arc">
+      <path d="M0 550V210A200 200 0 0 1 400 210V550" fill="#090711" stroke="url(#stone)" stroke-width="40"/>
+      <path d="M29 545V210A171 171 0 0 1 371 210V545" fill="none" stroke="#b17849" stroke-width="2"/>
+      <path d="M0 208A200 200 0 0 1 400 208" fill="none" stroke="#100d16" stroke-dasharray="3 32" stroke-width="40"/>
+      <path d="M-30 204H30L18 227H-18ZM164 -9H236L217 55H183Z" fill="url(#brass)"/>
+      <circle cx="0" cy="320" r="130" fill="url(#light)"/>
+      <path d="M-14 330H14L0 371Z" fill="url(#brass)"/>
+    </g>
+    <pattern id="coins" width="73" height="19" patternUnits="userSpaceOnUse">
+      <path d="M0 0H73V19H0Z" fill="#5b3222"/>
+      <path d="M0 6H15M22 9H43M53 4H73M7 14H31M42 18H56" stroke="#ecaf59" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <path fill="url(#brick)" d="M0 0H1400V800H0Z"/>
+  <use href="#arc" x="100" y="32"/><use href="#arc" x="500" y="32"/><use href="#arc" x="900" y="32"/>
+  <path fill="#1a131e" d="M0 580H1400V800H0Z"/>
+  <path d="M0 606H1400M0 645H1400M0 706H1400M0 792H1400M0 788L380 580M300 800L520 580M700 800V580M1100 800L880 580M1400 788L1020 580" stroke="#755144" stroke-width="2"/>
+  <path d="M0 490L78 451L240 562L303 539L432 610H0ZM1400 460L1300 513L1232 495L1180 551L1076 565L1010 604H1400Z" fill="url(#coins)" opacity=".65"/>
+  <ellipse cx="700" cy="590" rx="450" ry="180" fill="url(#light)"/>
+</svg>

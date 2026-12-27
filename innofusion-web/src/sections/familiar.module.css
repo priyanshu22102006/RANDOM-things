@@ -1,0 +1,267 @@
+.familiar {
+  position: absolute;
+  display: block;
+  color: var(--light);
+  pointer-events: none;
+  isolation: isolate;
+  z-index: 2;
+}
+.familiar::before,
+.familiar::after {
+  content: "";
+  position: absolute;
+  inset: 3% -8% -5%;
+  background: radial-gradient(ellipse closest-side, currentColor, transparent);
+  opacity: 0.25;
+  z-index: -1;
+}
+.familiar::after {
+  inset: 88% 2% -6%;
+  background: radial-gradient(ellipse closest-side, #020109, transparent);
+  opacity: 0.95;
+}
+.figure {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: center/contain no-repeat;
+  filter: drop-shadow(0 6px 8px #04021280);
+}
+:global([data-near]) .figure {
+  background-image: var(--portrait);
+}
+.figure svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.track {
+  width: 53%;
+  bottom: 8%;
+  right: 0;
+  translate: calc(var(--look-x, 0) * -9px) calc(var(--look-y, 0) * -7px);
+  animation: appear 0.65s ease-out both;
+}
+.track[data-familiar="stag"] {
+  width: 57%;
+  bottom: 4%;
+}
+.track[data-familiar="phoenix"] {
+  bottom: 16%;
+}
+.track[data-familiar="phoenix"]::after {
+  opacity: 0.3;
+}
+.track[data-familiar="phoenix"] .figure {
+  animation: rise 5s ease-in-out alternate infinite;
+}
+.vault {
+  width: 42%;
+  right: -5%;
+  bottom: 5%;
+  transition: translate 0.65s ease;
+}
+button[aria-expanded="true"] .vault {
+  translate: 8% -10%;
+}
+.library {
+  width: 48%;
+  left: -3%;
+  bottom: 34%;
+  scale: -1 1;
+}
+.archive {
+  width: min(12vw, 160px);
+  right: max(22%, 232px);
+  top: clamp(102px, 9.7vw, 165px);
+}
+@media (max-width: 740px) {
+  .archive {
+    width: min(17vw, 90px);
+    top: clamp(140px, calc(88px + 16vw), 206px);
+    right: 5%;
+  }
+  .library {
+    left: -7%;
+  }
+}
+.flare,
+.constellation,
+.script,
+.crystal,
+.bubbles,
+.embers {
+  filter: drop-shadow(0 0 7px currentColor) drop-shadow(0 0 12px currentColor);
+}
+.lids,
+.breath,
+.script,
+.bubbles circle,
+.embers circle {
+  opacity: 0;
+}
+.lids {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: blink 6s infinite;
+}
+.flare {
+  animation: gleam 4.3s ease-in-out infinite;
+}
+.constellation {
+  animation: light 5s ease-in-out infinite;
+}
+.breath {
+  transform-origin: 43px 174px;
+  filter: drop-shadow(0 0 12px #ff5900);
+  animation: breathe 7s ease-out infinite;
+}
+button[aria-expanded="true"] .breath {
+  animation: guard 3s ease-out infinite;
+}
+:global(.knowledge[data-active="true"]) .library .constellation {
+  animation-duration: 1.6s;
+}
+.script {
+  stroke-dasharray: 1;
+  animation: flourish 4s ease-in-out infinite;
+}
+.crystal path {
+  animation: light 2.7s infinite;
+}
+.bubbles circle,
+.embers circle {
+  animation: float 3s infinite ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translate(8%, 3%);
+    filter: brightness(2);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes blink {
+  0%,
+  62%,
+  66%,
+  100% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  63.5%,
+  64.5% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+@keyframes gleam {
+  0%,
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-45deg);
+  }
+  76% {
+    opacity: 1;
+    transform: scale(1.15) rotate(0deg);
+  }
+  92% {
+    opacity: 0;
+    transform: scale(0.2) rotate(45deg);
+  }
+}
+@keyframes light {
+  0%,
+  100% {
+    opacity: 0.06;
+  }
+  45% {
+    opacity: 0.95;
+  }
+}
+@keyframes breathe {
+  0%,
+  65%,
+  92%,
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  70%,
+  79% {
+    opacity: 0.95;
+    transform: scale(0.86);
+  }
+  74%,
+  84% {
+    opacity: 0.75;
+    transform: scale(0.64, 0.8) rotate(9deg);
+  }
+}
+@keyframes guard {
+  0%,
+  62%,
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  14%,
+  35% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  23%,
+  46% {
+    opacity: 0.9;
+    transform: scale(1, 0.8) rotate(-8deg);
+  }
+}
+@keyframes flourish {
+  0%,
+  20% {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+  55% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  90%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes float {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-55px, -120px);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translate(0, 3%);
+  }
+  to {
+    transform: translate(-4%, -5%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flare,
+  .constellation,
+  .crystal {
+    opacity: 0.25;
+  }
+}

@@ -5,13 +5,8 @@ export type Milestone = {
   description: string;
   icon: string | null;
 };
-export const milestones: Milestone[] = Array.from({ length: 5 }, (_, i) => ({
-  id: "stage-" + (i + 1),
-  name: "Milestone " + String(i + 1).padStart(2, "0"),
-  date: null,
-  description: "Details forthcoming",
-  icon: i % 2 === 0 ? "/assets/art/time" + i / 2 + ".webp" : null,
-}));
+// Add confirmed milestones here in display order. Empty shows the observatory.
+export const milestones: Milestone[] = [];
 export const activeId: string | null = null;
 export function activeIndex(items: Milestone[], id: string | null) {
   return items.findIndex((item) => item.id === id);

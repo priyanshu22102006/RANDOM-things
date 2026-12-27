@@ -1,0 +1,107 @@
+{
+  ".skip": {
+    "text": "Skip animation",
+    "labels": []
+  },
+  "header": {
+    "text": "HomeAboutTracksTimelinePrizesVenueFAQSponsorsTeamRegistration info ↗Menu ☰",
+    "labels": [
+      "InnoFusion home",
+      "#home",
+      "event logo",
+      "Primary",
+      "#home",
+      "#about",
+      "#tracks",
+      "#timeline",
+      "#prizes",
+      "#venue",
+      "#faq",
+      "#sponsors",
+      "#team"
+    ]
+  },
+  "#menu": {
+    "text": "×HomeAboutTracksTimelinePrizesVenueFAQSponsorsTeamRegistration info ↗",
+    "labels": [
+      "Close menu",
+      "Mobile",
+      "#home",
+      "#about",
+      "#tracks",
+      "#timeline",
+      "#prizes",
+      "#venue",
+      "#faq",
+      "#sponsors",
+      "#team"
+    ]
+  },
+  "#registration": {
+    "text": "×RegistrationRegistration instructions will appear here once confirmed.Dates to be announced",
+    "labels": ["Close"]
+  },
+  "#home": {
+    "text": "0%Skip intro →InnoFusion 4.0UEM Kolkata presents30-hour India’s premier Software + Hardware Hackathon where brilliant minds come together to transform ambitious ideas into meaningful innovations.Registration info ↗Explore the event →Dates to be announcedNew Town, KolkataBeyond the castle walls.Scroll to discover ↓",
+    "labels": ["InnoFusion 4.0", "#about", "#discovery"]
+  },
+  "#hall": {
+    "text": "A new chapter unfolds.01 / Beyond the ordinaryInnoFusion is a 30-hour hackathon hosted by the University of Engineering and Management (UEM), Kolkata, bringing students from across the country together to devise innovative solutions for real-world problems. This event provides a collaborative space for students to showcase their skills, gain hands-on experience with new technologies, and create projects with societal impact.Established in 2014 and located in New Town, Kolkata, UEM offers students significant industry exposure due to its proximity to top corporates and the Netaji Subhash International Airport. Ranked among India's top 10 institutes by the NPTEL program, the IEM UEM group is recognized for its industry-focused education, fostering a culture of innovation, discipline, and excellence. With robust placement support, the group ensures promising career starts, consistently securing 1 to 2 job offers per student.30 hours6 tracksUEM KolkataThe journey continuesLet imagination take form.",
+    "labels": ["The Story of the Great Hall", "Event facts"]
+  },
+  "#tracks": {
+    "text": "02 / Choose a track01AI & ML02Blockchain & Web303Web & App Development04AR & VR05Med Tech06Open Innovation←01 / 06→Track 01 · Astral OwlAI & MLBuild a model that finds patterns in data, makes predictions or automates a task.Explore discipline ↗×AI & MLBuild a model that finds patterns in data, makes predictions or automates a task.Consider as you buildHow will you compare the model’s results with a simpler approach?Official problem statements are still to come.",
+    "labels": [
+      "The Six Magical Disciplines",
+      "Select discipline",
+      "Previous discipline",
+      "Next discipline",
+      "Explore AI & ML",
+      "AI & ML",
+      "Close"
+    ]
+  },
+  "#timeline": {
+    "text": "03 / The journey beginsOfficial schedule pendingEvent dates and milestones will appear here once confirmed.",
+    "labels": ["The Enchanted Timeline"]
+  },
+  "#prizes": {
+    "text": "04 / The grand rewardsOpen a chest to see the prize for each place.First placeTap to revealTo Be AnnouncedSecond placeTap to revealTo Be AnnouncedThird placeTap to revealTo Be Announced",
+    "labels": ["The Chamber of Rewards"]
+  },
+  "#grounds": {
+    "text": "05 / Find your wayUniversity of Engineering and Management, New Town, KolkataView full mapDirections to UEM Kolkata ↗Illustrative map · Not to scale×UEM KolkataUniversity of Engineering and Management, New Town, KolkataDirections to UEM Kolkata ↗×UEM New Town−100%+Original ↗Illustrative map · Not to scale",
+    "labels": [
+      "The Enchanted Grounds of UEM",
+      "Illustrated map of New Town, Kolkata, with UEM marked by a red seal south of New Town Road, near Karigari Bhawan.",
+      "UEM Kolkata venue information",
+      "/assets/art/uem-new-town.webp",
+      "https://www.google.com/maps/place/University+of+Engineering+%26+Management,+Kolkata+(UEM)/@22.5599815,88.487368,591m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3a020b267a3cdc13:0xb3b21d652126f40!8m2!3d22.5599815!4d88.4899483!16s%2Fg%2F11c4pg5gwf!5m1!1e1?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "UEM Kolkata",
+      "Close",
+      "https://www.google.com/maps/place/University+of+Engineering+%26+Management,+Kolkata+(UEM)/@22.5599815,88.487368,591m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3a020b267a3cdc13:0xb3b21d652126f40!8m2!3d22.5599815!4d88.4899483!16s%2Fg%2F11c4pg5gwf!5m1!1e1?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+      "UEM New Town",
+      "Close",
+      "Zoom out",
+      "Zoom in",
+      "/assets/art/uem-new-town.webp",
+      "Scrollable map",
+      "Illustrated UEM campus south of New Town Road in Kolkata"
+    ]
+  },
+  "#faq": {
+    "text": "06 / The wizard’s knowledgeWho can participate in InnoFusion 4.0?+Eligibility details are awaiting confirmation.How do I register for the event?+Registration instructions will be posted here when confirmed.Is participation individual or team-based?+Participation and team requirements are awaiting confirmation.What are the available tracks?+AI & ML, Blockchain & Web3, Web & App Development, AR & VR, Med Tech, Open Innovation.Is there a registration fee?+Registration fees have yet to be confirmed.What should participants bring?+The packing list will be announced here.How will the winners be selected?+Judging criteria are awaiting confirmation.Where will the event take place?+University of Engineering and Management (UEM), New Town, Kolkata. Open Directions in the venue section for the Google Maps location.",
+    "labels": ["The Scrolls of Knowledge"]
+  },
+  "footer": {
+    "text": "InnoFusion 4.0Organized by University of Engineering and Management, KolkataInstitute of Engineering & Management, KolkataSponsorsSponsors to be announced.Team contactsTeam contacts to be announced.Follow InnoFusionOfficial channels to be announced.Previous editionsInnoFusion 1.0 — 2024 ↗InnoFusion 2.0 — 2025 ↗InnoFusion 3.0 — 2026 ↗Back to top ↑© {year} InnoFusion 4.0. All rights reserved.The magic never ends.",
+    "labels": [
+      "InnoFusion 4.0",
+      "The Great Hall Archives",
+      "https://v1.innofusion.tech/",
+      "https://v2.innofusion.tech/",
+      "https://www.innofusion.tech/",
+      "#home"
+    ]
+  }
+}

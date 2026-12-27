@@ -1,3 +1,4 @@
+import { quality } from "./quality";
 import { range } from "../utilities/math";
 
 const directory = "/assets/great-hall/book/";
@@ -38,6 +39,7 @@ export function bookFrame(progress: number) {
 
 export function mountBook(section: HTMLElement) {
   const host = section.querySelector<HTMLElement>(".bookFrames")!;
+  const { compact, light } = quality();
   const cache = new Map<number, HTMLImageElement>();
   const pending = new Set<number>();
   const failed = new Set<number>();
@@ -94,15 +96,16 @@ export function mountBook(section: HTMLElement) {
       host.dataset.frame = String(next);
       painted = next;
     }
-    const wanted =
+    const wanted = (
       target === 0
         ? [0, 17, 18, 19, 20, 21]
-        : [0, 1, 2, -1, 3, 4, -2, 5].map((n) => target + n * direction);
+        : [0, 1, 2, -1, 3, 4, -2, 5].map((n) => target + n * direction)
+    ).slice(0, light ? 1 : compact ? 4 : 8);
     for (const index of cache.keys()) {
       if (!wanted.includes(index)) cache.delete(index);
     }
     for (const index of wanted) {
-      if (pending.size >= 3) break;
+      if (pending.size >= (compact ? 2 : 3)) break;
       if (
         index < 0 ||
         index > 239 ||

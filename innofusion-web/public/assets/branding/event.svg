@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 54"><rect x="1" y="1" width="114" height="52" rx="5" fill="#171425" stroke="#756747" stroke-dasharray="4 4"/><text x="58" y="31" text-anchor="middle" fill="#d4c9b2" font-family="sans-serif" font-size="11">EVENT LOGO</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" fill="none" stroke="#f4d192">
+  <circle cx="36" cy="36" r="27" stroke-opacity=".55"/>
+  <path d="M36 2 62 36 36 70 10 36Z M3 36h15m36 0h15"/>
+  <path d="m36 5 3 8-3 5-3-5zM36 67l3-8-3-5-3 5z" fill="#f4d192"/>
+  <path fill="#f4d192" stroke="none" d="M23 24h11v1l-3.4 1v20l3.4 1v1H23v-1l3.4-1V26L23 25zm12 0h16l.5 6h-1l-2.2-4H41v9h5l1.2-3h1v8h-1L46 37h-5v9l4 1v1H34v-1l3-1V26l-2-1z"/>
+</svg>

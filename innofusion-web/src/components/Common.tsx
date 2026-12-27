@@ -1,7 +1,26 @@
 "use client";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { branding, chapters, event, navigation } from "@/config/event";
+export function Wordmark({ priority = false }: { priority?: boolean }) {
+  return (
+    <>
+      <img
+        src="/assets/typography/innofusion.webp"
+        width={866}
+        height={288}
+        alt="InnoFusion 4.0"
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        onError={(e) => {
+          e.currentTarget.hidden = true;
+        }}
+      />
+      <span>InnoFusion 4.0</span>
+    </>
+  );
+}
 export function Logo({ name }: { name: keyof typeof branding }) {
+  if (!branding[name]) return null;
   return (
     <img
       className="brand"
@@ -62,7 +81,7 @@ export function Register() {
         document.querySelector<HTMLDialogElement>("#registration")?.showModal();
       }}
     >
-      Register now <b>↗</b>
+      Registration info <b aria-hidden="true">↗</b>
     </button>
   );
 }
@@ -94,6 +113,7 @@ export function Modal({
   );
 }
 export function Navigation() {
+  const [expanded, setExpanded] = useState(false);
   const menu = useRef<HTMLDialogElement>(null);
   const links = navigation.map(([name, id]) => (
     <a key={id} href={"#" + id} onClick={() => menu.current?.close()}>
@@ -115,12 +135,24 @@ export function Navigation() {
           className="menu"
           aria-haspopup="dialog"
           aria-controls="menu"
-          onClick={() => menu.current?.showModal()}
+          aria-expanded={expanded}
+          onClick={() => {
+            menu.current?.showModal();
+            setExpanded(true);
+          }}
         >
           Menu <span>☰</span>
         </button>
       </header>
-      <dialog ref={menu} id="menu" aria-label="Navigation">
+      <dialog
+        onClick={(e) => {
+          if (e.target === e.currentTarget) e.currentTarget.close();
+        }}
+        ref={menu}
+        onClose={() => setExpanded(false)}
+        id="menu"
+        aria-label="Navigation"
+      >
         <article>
           <form method="dialog">
             <button aria-label="Close menu">×</button>
@@ -130,7 +162,8 @@ export function Navigation() {
         </article>
       </dialog>
       <Modal id="registration" title="Registration">
-        <p>Registration details and dates are awaiting confirmation.</p>
+        <p>Registration instructions will appear here once confirmed.</p>
+        <small>{event.date}</small>
       </Modal>
     </>
   );

@@ -1,27 +1,33 @@
 export const tracks = [
   [
     "AI & ML",
-    "Develop AI/ML solutions for automation, insights, and smarter decision-making processes.",
+    "Build a model that finds patterns in data, makes predictions or automates a task.",
+    "How will you compare the model’s results with a simpler approach?",
   ],
   [
     "Blockchain & Web3",
-    "Create decentralized applications promoting security, transparency, and user empowerment.",
+    "Create a shared record or application that people can verify independently.",
+    "Who needs to verify each change, and what data should stay private?",
   ],
   [
-    "Web & App Dev",
-    "Build user-friendly platforms for streamlined interactions and digital solutions.",
+    "Web & App Development",
+    "Design a web or mobile experience that makes an everyday task easier.",
+    "Can a first-time visitor complete the main task on a small screen?",
   ],
   [
     "AR & VR",
-    "Develop immersive experiences enhancing education, training, and entertainment applications.",
+    "Use spatial interaction to let someone explore, learn or practise in a simulated environment.",
+    "What can someone understand in three dimensions that is hard to see on a flat screen?",
   ],
   [
     "Med Tech",
-    "Design technology improving healthcare delivery, diagnosis, and patient management.",
+    "Build tools that improve communication, access or coordination in healthcare.",
+    "Whose work will your prototype simplify, and how will you demonstrate it using fictional data?",
   ],
   [
     "Open Innovation",
-    "Create collaborative solutions addressing diverse challenges across various industries.",
+    "Choose a problem across disciplines and try an unexpected combination of technologies.",
+    "What is the smallest working demonstration that would test your idea?",
   ],
 ];
 export const questions = [
@@ -55,6 +61,6 @@ export const questions = [
   ],
   [
     "Where will the event take place?",
-    "University of Engineering and Management (UEM), New Town, Kolkata. Exact directions to be announced.",
+    "University of Engineering and Management (UEM), New Town, Kolkata. Open Directions in the venue section for the Google Maps location.",
   ],
 ];

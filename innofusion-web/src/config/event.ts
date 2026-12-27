@@ -1,8 +1,8 @@
 export const branding = {
   event: "event.svg",
-  university: "university.svg",
-  organizer: "organizer.svg",
-  sponsor: "sponsor.svg",
+  university: "",
+  organizer: "",
+  sponsor: "",
 };
 export const event = {
   date: "Dates to be announced",
@@ -19,7 +19,11 @@ export const event = {
     Discord: "",
     Facebook: "",
   },
-  editions: { "InnoFusion 1.0 — 2024": "", "InnoFusion 2.0 — 2025": "" },
+  editions: {
+    "InnoFusion 1.0 — 2024": "https://v1.innofusion.tech/",
+    "InnoFusion 2.0 — 2025": "https://v2.innofusion.tech/",
+    "InnoFusion 3.0 — 2026": "https://www.innofusion.tech/",
+  },
 };
 export const navigation = [
   ["Home", "home"],
@@ -27,6 +31,8 @@ export const navigation = [
   ["Tracks", "tracks"],
   ["Timeline", "timeline"],
   ["Prizes", "prizes"],
+  ["Venue", "venue"],
+  ["FAQ", "faq"],
   ["Sponsors", "sponsors"],
   ["Team", "team"],
 ];

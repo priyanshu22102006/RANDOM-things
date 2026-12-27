@@ -1,0 +1,97 @@
+.flight {
+  position: absolute;
+  z-index: 5;
+  top: 32%;
+  left: 74%;
+  width: clamp(132px, 13vw, 260px);
+  pointer-events: none;
+  opacity: var(--details);
+  visibility: var(--details-visible, hidden);
+  transform: translate3d(
+      calc((1 - var(--compose)) * 26vw - var(--push, 0) * 27vw),
+      calc((1 - var(--compose)) * 6svh - var(--push, 0) * 12svh),
+      0
+    )
+    scale(calc(0.85 + var(--compose) * 0.15 - var(--push, 0) * 0.6));
+}
+.rider {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  animation: soar 6.5s ease-in-out infinite alternate;
+}
+.cloak {
+  transform-origin: 107px 52px;
+  animation: billow 1.6s ease-in-out infinite alternate;
+}
+.lamp {
+  transform-origin: 57px 106px;
+  animation: swing 2.3s ease-in-out infinite alternate;
+}
+.glow {
+  animation: pulse 1.4s ease-in-out infinite alternate;
+}
+.spark {
+  animation: drift 2.5s linear infinite;
+}
+@keyframes soar {
+  from {
+    transform: translate(13%, -10%) rotate(4deg);
+  }
+  to {
+    transform: translate(-9%, 8%) rotate(-5deg);
+  }
+}
+@keyframes billow {
+  from {
+    transform: rotate(5deg) scaleY(0.91);
+  }
+  to {
+    transform: rotate(-5deg) scaleY(1.07);
+  }
+}
+@keyframes swing {
+  from {
+    transform: rotate(-28deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+@keyframes pulse {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes drift {
+  from {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.86;
+  }
+  to {
+    transform: translate(60px, -19px);
+    opacity: 0;
+  }
+}
+@media (orientation: portrait) {
+  .flight {
+    left: 70%;
+    top: 33%;
+    width: min(26vw, 16svh);
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .flight {
+    width: 16vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flight {
+    transform: none;
+  }
+}
